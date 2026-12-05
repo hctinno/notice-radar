@@ -43,5 +43,8 @@
    - 비용 추정(가정: 이벤트 1건 처리 = 모델 호출 약 6회, 입력 누적 약 9만 토큰, 출력 약 3천 토큰, 캐시 미적용): Opus 5.5 건당 약 $0.42 / Sonnet 5.5 약 $0.21 / Haiku 5.5 약 $0.01. 평가셋 12건 1회 = Opus 약 $5. 개발 기간 총 300건 실행 가정 시 Opus 약 $125, Sonnet 약 $65, Haiku 약 $3. 프롬프트 캐싱 적용 시 입력비 크게 감소
    - 운용안: 개발 반복은 Haiku 5.5 또는 Sonnet 5.5, 최종 평가표·trace·영상은 Opus 5.5로 다시 실행(심사 제출 수치는 최종 모델 기준). 모델 선택은 사용자 결정
    - 착수 시 확인: langchain-anthropic이 Opus 5.5 제약(temperature 금지, 강제 tool_choice 금지)과 충돌하지 않는지 첫 실행으로 검증
-2. LangSmith 계정(무료 플랜) 사용 여부 — trace 제출에 사용
+2. ~~LangSmith~~ → **결정(12/5): 사용(무료 플랜).** 사용자가 계정·LangSmith API 키 발급(대회 전용 프로젝트 1개)
+   - `.env`: `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT=langchain-hackathon-radar` (커밋 금지)
+   - trace는 LangSmith 서버로 전송됨 → 실행 데이터는 가상 페르소나·공개 공고만. 실명·연락처·회사 정보 금지
+   - 제출: 핵심 실행 5건 이상을 공개 공유 링크로 + 로컬 결정 로그(JSONL) 병행. 무료 플랜 한도는 가입 시 확인
 3. 제출 저장소: 새 공개 GitHub 저장소 vs ZIP 제출
