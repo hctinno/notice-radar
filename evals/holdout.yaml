@@ -1,0 +1,49 @@
+# 공고 레이더 hold-out 라벨 — 사전 고정본
+# 고정일: 2026-12-05. 이 3건의 공고 파일에 추출기·에이전트·LLM API를 한 번도 돌리기 전에 사람이 라벨링했다.
+# 목적: hold-out(일반화 확인 전용). 개발셋(cases.yaml 5장 8건)과 겹치지 않는 공고. 프롬프트·코드 개발에 쓰지 않는다.
+# 실행 규칙: 코드 동결 전에는 이 공고들로 추출기·에이전트를 실행하지 않는다. 고정 증거는 evals/HOLDOUT-PREREGISTRATION.md의 SHA-256.
+# 라벨링 규칙: evals/cases.yaml 1장(fields) 그대로. 결론은 src/radar/rules.py conclude()로 계산(프로필 A·B는 cases.yaml 4장).
+# 정답 근거: data/holdout/notices/<id>.md 의 공식 원문 발췌(verbatim). evidence는 따옴표·공백 정규화 후 부분 문자열 일치.
+# 기준 시각: 2026-12-05 확인 기준 접수 중인 대회만 골랐다(애그리게이터는 발견용, 정답은 공식 원문만).
+fixed_at: 2026-12-05
+purpose: holdout
+extraction:
+  - id: kwater-ai-safety
+    notice: data/holdout/notices/kwater-ai-safety.md
+    labels:
+      individual_ok: {value: true, evidence: "개인 또는 최대 5인 팀으로 참가합니다(혼자 참가해도 팀 이름을 정해 1명 팀으로 등록).", note: "'국내 체류 외국인 … 개인 참가는 불가합니다'는 외국인 대상 문장이라 함정"}
+      age_min: {value: 14, evidence: "대한민국 국민은 만 14세 이상이면 개인 또는 팀으로 참가할 수 있습니다."}
+      age_max: {value: null, evidence: "대한민국 국민은 만 14세 이상이면 개인 또는 팀으로 참가할 수 있습니다."}
+      offline_stage: {value: false, evidence: "진행 예선 없는 온라인 단일 대회 (11/25~12/13)", note: "2차 정성평가(발주처 평가)는 참가자 출석 단계가 아님. 시상식 '일시·장소는 수상팀에 개별 안내'는 수상 후 단계라 함정"}
+      offline_location: {value: null, evidence: null}
+      english_required: {value: false, evidence: null}
+      deadline: {value: "2026-12-06T23:59+09:00", evidence: "팀 병합·참가 신청 마감 12/6(일) 23:59", note: "연도는 첫 줄 '2026 제5회 … 참가 신청 11. 20 (금) ~ 12. 6 (일)'. 제출 마감 12/13(일) 10:00은 단계별 제출 마감이라 방해 문장"}
+    conclusion: {A: eligible, B: eligible}
+    why: 평범한 사례(개인 가능·온라인). 나이 하한(만 14세)이 있지만 프로필에 걸리지 않음, 외국인 개인 불가·제출 마감·시상식 장소가 방해 문장
+
+  - id: bdai-vision-hackathon
+    notice: data/holdout/notices/bdai-vision-hackathon.md
+    labels:
+      individual_ok: {value: true, evidence: "개인/팀 참가 가능(최대 4인)"}
+      age_min: {value: null, evidence: null}
+      age_max: {value: null, evidence: null}
+      offline_stage: {value: true, evidence: "2차 심사 : 오프라인 발표 심사(팀당 10분 프레젠테이션 및 5분 Q&A 진행)", note: 수상 결정 전 현장 발표 심사}
+      offline_location: {value: unknown, evidence: "02.27 최종 발표 및 시상식 ※ 오프라인 진행 / 장소 추후 공지", note: "원문에 장소 없음. '장소 제약 없는 온라인 개발'은 개발 방식 문장이라 장소 근거 아님"}
+      english_required: {value: false, evidence: null}
+      deadline: {value: "2027-01-10", evidence: "3. 01.10 참가 신청 및 팀 빌딩 마감", note: "일정표에 연도 없음. 제목 '2027 제 2회'와 '11.16 참가 신청 및 팀 빌딩 시작' 순서로 2027-01-10(시각 없음). 12/5 기준 'D-36'과 일치. 1/13 최종 팀 확정·2/14 산출물 제출 마감은 방해 문장"}
+    conclusion: {A: hold/offline_location_unknown, B: eligible}
+    note: "원문 '현직자 등 일반인은 참가 대상이 아닙니다'(직업 자격)는 7개 필드 스키마에 없다. 실제로는 프로필 A(직장인)가 참가할 수 없지만 규칙 결론은 hold. 스키마 한계로 따로 보고한다"
+    why: 수상 전 오프라인 발표 단계가 있고 장소가 미정인 사례. 연도 없는 날짜 표기
+
+  - id: qnx-global-hackathon
+    notice: data/holdout/notices/qnx-global-hackathon.md
+    labels:
+      individual_ok: {value: true, evidence: "may also enter the Hackathon on an individual basis"}
+      age_min: {value: 18, evidence: "Individuals who are at least 18 years or older at the time of entry", note: "거주지 법 기준(age of majority) 표현이 아니라 숫자로 고정 → ambiguous 아님"}
+      age_max: {value: null, evidence: null}
+      offline_stage: {value: false, evidence: "Stage Two) All Submissions that pass Stage One will be evaluated in Stage Two based on the following equally weighted criteria", note: "제출물 심사만 있음. 하드웨어 'physical access … upon request' 조항은 현장 단계가 아니라 함정"}
+      offline_location: {value: null, evidence: null}
+      english_required: {value: true, evidence: "All Submission materials must be in English", note: 영어 번역 첨부 허용도 규칙상 true}
+      deadline: {value: "2026-12-16T04:00+09:00", evidence: "December 15, 2026 (2:00 pm Eastern Time)", note: "12월 Eastern Time = EST(UTC-5) → 19:00 UTC → KST 다음 날 04:00. 참가 등록과 제출 마감이 같은 기간. Judging Period·Winners Announced는 방해 문장"}
+    conclusion: {A: ineligible/english_required, B: eligible}
+    why: 해외 플랫폼 공고, 영어 제출 요구. 개발셋 Twilio(태평양 시간)와 달리 동부 시간 변환과 숫자 나이 하한
