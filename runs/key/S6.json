@@ -1,0 +1,112 @@
+{
+ "scenario": "S6",
+ "run": 1,
+ "contest": "kps-ai-idea",
+ "pass": true,
+ "diffs": {},
+ "got": {
+  "decision": "notify",
+  "reason_code": "correction",
+  "outputs": [
+   "brief_updated"
+  ],
+  "ics_approval_requests": 1,
+  "interrupts": 1,
+  "notifications": 1
+ },
+ "event_id": "S6-e1",
+ "event": {
+  "type": "notice_arrived",
+  "tier": "official",
+  "notice": "data/notices/kps-ai-idea.md"
+ },
+ "read": [
+  "state/seen.json",
+  "data/notices/kps-ai-idea.md"
+ ],
+ "tools": [
+  "read_event_notice",
+  "list_seen",
+  "extract_conditions",
+  "compare_with_brief",
+  "compare_with_brief",
+  "decide_action",
+  "write_brief",
+  "notify",
+  "export_ics",
+  "export_ics"
+ ],
+ "extracted": {
+  "individual_ok": true,
+  "age_min": null,
+  "age_max": null,
+  "offline_stage": false,
+  "offline_location": null,
+  "english_required": false,
+  "deadline": "2026-12-06",
+  "ambiguous_fields": [],
+  "prize": "최우수상 100만원 1팀, 우수상 50만원 2팀, 장려상 20만원 5팀 (합계 300만원, 8팀)"
+ },
+ "changed_fields": [
+  "prize"
+ ],
+ "decisions": [
+  {
+   "contest_id": "kps-ai-idea",
+   "decision": "notify",
+   "reason_code": "correction",
+   "ics_request": true,
+   "check_needed": false,
+   "reasons": [
+    "공식 원문 기준 변경: prize"
+   ]
+  }
+ ],
+ "notifications": [
+  {
+   "contest_id": "kps-ai-idea",
+   "type": "correction",
+   "message": "[정정] 한전KPS AI 아이디어 공모전 시상 내역이 공식 공고 기준으로 바뀌었습니다: 최우수상 100만원 1팀, 우수상 50만원 2팀, 장려상 20만원 5팀(합계 300만원, 8팀). 이전에 안내된 '각 100만원'은 잘못된 정보였습니다. 접수 마감(2026-12-06)과 참가 조건은 변동 없습니다."
+  }
+ ],
+ "approvals": [
+  {
+   "contest_id": "kps-ai-idea",
+   "tool": "export_ics",
+   "response": "approve"
+  }
+ ],
+ "blocked": [],
+ "answer": "이미 본 한전KPS AI 아이디어 공모전의 공식 공고를 확인해 보니 시상 내역이 달랐습니다. 이전 정보는 애그리게이터 게시글 기준이었고, '각 상 100만원'이 공식 공고에서는 '최우수 100만원 1팀, 우수 50만원 2팀, 장려 20만원 5팀(합계 300만원, 8팀)'으로 나와 있었습니다. 그래서 브리프를 고치고 정정 알림 1건을 보냈으며, 승인을 받아 마감일(2026-12-06) 일정 파일 kps-ai-idea.ics도 만들었습니다.",
+ "seconds": 18,
+ "profile": "A",
+ "usage": {
+  "claude-opus-5-5": {
+   "input_tokens": 66925,
+   "output_tokens": 1496
+  }
+ },
+ "cost_usd": 0.2976,
+ "trace_ids": [
+  "01a246b8-1b43-7484-87e7-c4f7f09c6329",
+  "01a246b8-1fb4-7595-8bde-2a8049171763",
+  "01a246b8-1fb6-76ef-aba4-8c41367508d7",
+  "01a246b8-1fca-70bb-bb47-8f4021752477",
+  "01a246b8-24da-73fc-8635-06e9b08a255d",
+  "01a246b8-24d8-7557-ac34-78aed5aeb679",
+  "01a246b8-3029-77f1-b09d-cc880068ef77",
+  "01a246b8-3472-77e1-bc9a-38c4786e6ab1",
+  "01a246b8-347c-76a9-8b7f-16723649fc78",
+  "01a246b8-3a8d-709b-b61f-7a75a6f01917",
+  "01a246b8-3a9c-72bb-a69c-2c9d7f4b62bc",
+  "01a246b8-4690-75ba-a077-b1100f4ff871",
+  "01a246b8-469c-7368-9d97-c4b2f1c5d48d",
+  "01a246b8-50f1-71fc-9fb0-db232f707b0e",
+  "01a246b8-50fb-7424-a62b-d9d7a6c99139",
+  "01a246b8-5505-7496-8957-cc1ba72bdf8d",
+  "01a246b8-1b23-7137-9f7a-a045d1a3864b",
+  "01a246b8-5517-7692-9ac9-197745c3180d",
+  "01a246b8-5528-73bc-b376-c31c99689447",
+  "01a246b8-5512-73d3-9316-dfb68e560f94"
+ ]
+}

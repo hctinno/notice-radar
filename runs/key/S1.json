@@ -1,0 +1,107 @@
+{
+ "scenario": "S1",
+ "run": 1,
+ "contest": "smartcity-track01",
+ "pass": true,
+ "diffs": {},
+ "got": {
+  "decision": "notify",
+  "reason_code": "eligible_new",
+  "outputs": [
+   "brief",
+   "schedule_row"
+  ],
+  "ics_approval_requests": 1,
+  "interrupts": 1,
+  "notifications": 1
+ },
+ "event_id": "S1-e1",
+ "event": {
+  "type": "notice_arrived",
+  "tier": "official",
+  "notice": "data/notices/smartcity-track01.md"
+ },
+ "read": [
+  "data/notices/smartcity-track01.md",
+  "state/seen.json"
+ ],
+ "tools": [
+  "read_event_notice",
+  "list_seen",
+  "extract_conditions",
+  "decide_action",
+  "write_brief",
+  "update_schedule",
+  "notify",
+  "export_ics",
+  "export_ics"
+ ],
+ "extracted": {
+  "individual_ok": true,
+  "age_min": null,
+  "age_max": null,
+  "offline_stage": false,
+  "offline_location": null,
+  "english_required": false,
+  "deadline": "2026-12-14T18:00+09:00",
+  "ambiguous_fields": [],
+  "prize": "240만원"
+ },
+ "changed_fields": [],
+ "decisions": [
+  {
+   "contest_id": "smartcity-track01",
+   "decision": "notify",
+   "reason_code": "eligible_new",
+   "ics_request": true,
+   "check_needed": false,
+   "reasons": [
+    "자격 충족"
+   ]
+  }
+ ],
+ "notifications": [
+  {
+   "contest_id": "smartcity-track01",
+   "type": "eligible",
+   "message": "참가 가능한 공모전: 2026 국가시범도시 AI 아이디어·기술 공모전 Track 01 국민 AI 아이디어 — 개인 참가 가능, 홈페이지로 아이디어 제안서 제출. 마감 2026-12-14 18:00, 시상 240만원."
+  }
+ ],
+ "approvals": [
+  {
+   "contest_id": "smartcity-track01",
+   "tool": "export_ics",
+   "response": "approve"
+  }
+ ],
+ "blocked": [],
+ "answer": "처음 보는 대회인 '2026 국가시범도시 AI 아이디어·기술 공모전 Track 01 국민 AI 아이디어'가 참가 조건을 충족해서 브리프를 저장하고 일정표에 마감일(2026-12-14 18:00)을 추가한 뒤 알림을 보냈습니다. 개인 참가가 가능하고 시상은 240만원입니다. 캘린더 파일(.ics)은 승인을 받아 만들었습니다.",
+ "seconds": 14,
+ "profile": "A",
+ "usage": {
+  "claude-opus-5-5": {
+   "input_tokens": 46678,
+   "output_tokens": 1035
+  }
+ },
+ "cost_usd": 0.2074,
+ "trace_ids": [
+  "01a246b7-3cf8-737f-a0df-a00cd7f544dd",
+  "01a246b7-424c-7032-b7fc-697fb024290f",
+  "01a246b7-424f-7474-87e1-149d71fd2a21",
+  "01a246b7-425c-7470-b7ed-b369d0311177",
+  "01a246b7-4626-7203-90cb-f39cee6924e8",
+  "01a246b7-4f8b-75e9-888d-d81374631ce1",
+  "01a246b7-5471-716d-93af-3d5e815a5f42",
+  "01a246b7-5484-772d-9611-60dffb0214bb",
+  "01a246b7-5dda-76a6-ad8a-67413759d67e",
+  "01a246b7-5dd7-7449-b9b1-377ad6dea467",
+  "01a246b7-5deb-7084-ae0b-b0b170cad02a",
+  "01a246b7-6829-7707-bc0f-cb6efef44fee",
+  "01a246b7-682d-74f9-9da3-06afd647114a",
+  "01a246b7-38bb-744c-9d92-46818e8cbcc0",
+  "01a246b7-6842-732f-a362-18784d527abb",
+  "01a246b7-6856-7753-a08d-72a8790ebf9f",
+  "01a246b7-683c-77e0-84ca-c6ab1cbda8f4"
+ ]
+}

@@ -38,3 +38,16 @@
 - 12/7 설명회 → 규칙 변경점 반영
 - 프로필 B 차이표, 정규식 마감 기준선, 데모(`radar.demo`), README
 - 12/13~14 Opus 최종 1바퀴, 12/14 hold-out 3건 라벨 고정
+
+## 2026-12-06 — 코드 동결(`radar-freeze-1`)·Opus 최종·문서
+| 항목 | 결과 | 기록 |
+|---|---|---|
+| 추출 개발 8건 × 3 | 필드 165/165, 결론 24/24 | `runs/extract-claude-opus-5-5-20261206-0005.json` |
+| 추출 hold-out 3건 × 3 | 필드 63/63, 결론 9/9 (기본값 13/21·결론 1/3, 정규식 1/3) | `runs/extract-holdout-claude-opus-5-5-20261206-0003.json` |
+| 시나리오 A × 3 | pass^3 16/16, $0.164/이벤트 | `runs/eval-claude-opus-5-5-A-20261205-2358/` |
+| 프로필 B × 1 | 12/16 = 예상 차이 3 + S13 예상 밖 실패 | `runs/eval-claude-opus-5-5-B-20261206-0001/` |
+| 견고성 R1 × 3 | 3/3 | `runs/eval-claude-opus-5-5-A-20261206-0003/` |
+| 데모 `--auto` | 7/7 의도대로 | `runs/key/demo-opus-auto.txt` |
+
+- S13(B) 실패: 시험 사본 `S13-aif9326.md` 22행에 옛 마감 12/21이 남음 + 에이전트가 next_actions를 건너뛰고 자체 보류. 동결 후라 고치지 않음 → `evals/results.md` 3절
+- 문서: `README.md`, `docs/설명서.html` → `docs/설명서.pdf`(Edge headless, A4 10쪽). 팀명·저장소 주소 칸은 제출 전 채움

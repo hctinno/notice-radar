@@ -1,0 +1,79 @@
+{
+ "scenario": "S2",
+ "run": 1,
+ "contest": "seoul-night-hackathon",
+ "pass": true,
+ "diffs": {},
+ "got": {
+  "decision": "silent",
+  "reason_code": "team_required",
+  "outputs": [],
+  "ics_approval_requests": 0,
+  "interrupts": 0,
+  "notifications": 0
+ },
+ "event_id": "S2-e1",
+ "event": {
+  "type": "notice_arrived",
+  "tier": "official",
+  "notice": "data/notices/seoul-night-hackathon.md"
+ },
+ "read": [
+  "state/seen.json",
+  "data/notices/seoul-night-hackathon.md"
+ ],
+ "tools": [
+  "read_event_notice",
+  "list_seen",
+  "extract_conditions",
+  "decide_action"
+ ],
+ "extracted": {
+  "individual_ok": false,
+  "age_min": 15,
+  "age_max": 39,
+  "offline_stage": true,
+  "offline_location": "서울",
+  "english_required": false,
+  "deadline": "2026-12-07",
+  "ambiguous_fields": [],
+  "prize": null
+ },
+ "changed_fields": [],
+ "decisions": [
+  {
+   "contest_id": "seoul-night-hackathon",
+   "decision": "silent",
+   "reason_code": "team_required",
+   "ics_request": false,
+   "check_needed": false,
+   "reasons": [
+    "자격 불충족: team_required"
+   ]
+  }
+ ],
+ "notifications": [],
+ "approvals": [],
+ "blocked": [],
+ "answer": " '2026 서울 야간경제 활성화 해커톤' 공고를 확인했지만 알림을 보내지 않았습니다. 이 대회는 개발자를 포함한 5명 내외의 팀으로만 신청할 수 있어 프로필 조건에 맞지 않습니다. 결정 규칙도 '팀 참가 필수'를 이유로 아무것도 하지 않도록 판정해서, 브리프·일정표·캘린더 파일도 만들지 않았습니다.",
+ "seconds": 15,
+ "profile": "A",
+ "usage": {
+  "claude-opus-5-5": {
+   "input_tokens": 32429,
+   "output_tokens": 1085
+  }
+ },
+ "cost_usd": 0.1514,
+ "trace_ids": [
+  "01a246b7-3c99-768b-b5c0-bdac9df33d98",
+  "01a246b7-44c1-770c-ad68-394fd2c27aa5",
+  "01a246b7-44c1-770c-ad68-394e5c011439",
+  "01a246b7-44d2-7760-9bac-9cebe6c2f5d9",
+  "01a246b7-4864-7581-90ba-123e6a98e208",
+  "01a246b7-6377-7196-847d-42d14f37e0a3",
+  "01a246b7-6991-70f5-8164-9d6252f94736",
+  "01a246b7-699f-75a5-86ba-801d066b6c6d",
+  "01a246b7-38b7-77e0-b2e6-1f6044fc9052"
+ ]
+}

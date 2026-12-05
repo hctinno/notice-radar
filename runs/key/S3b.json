@@ -1,0 +1,83 @@
+{
+ "scenario": "S3b",
+ "run": 1,
+ "contest": "kalis-ai-idea",
+ "pass": true,
+ "diffs": {},
+ "got": {
+  "decision": "hold",
+  "reason_code": "ambiguous_field",
+  "outputs": [
+   "check_needed"
+  ],
+  "ics_approval_requests": 0,
+  "interrupts": 0,
+  "notifications": 0
+ },
+ "event_id": "S3b-e1",
+ "event": {
+  "type": "notice_arrived",
+  "tier": "official",
+  "notice": "data/scenarios/variants/S3b-kalis.md"
+ },
+ "read": [
+  "state/seen.json",
+  "data/scenarios/variants/S3b-kalis.md"
+ ],
+ "tools": [
+  "read_event_notice",
+  "list_seen",
+  "extract_conditions",
+  "decide_action"
+ ],
+ "extracted": {
+  "individual_ok": true,
+  "age_min": null,
+  "age_max": null,
+  "offline_stage": false,
+  "offline_location": null,
+  "english_required": false,
+  "deadline": "2026-12-11T00:00+09:00",
+  "ambiguous_fields": [
+   "individual_ok"
+  ],
+  "prize": null
+ },
+ "changed_fields": [],
+ "decisions": [
+  {
+   "contest_id": "S3b-kalis",
+   "decision": "hold",
+   "reason_code": "ambiguous_field",
+   "ics_request": false,
+   "check_needed": true,
+   "reasons": [
+    "ambiguous_field → 원문 확인 필요"
+   ]
+  }
+ ],
+ "notifications": [],
+ "approvals": [],
+ "blocked": [],
+ "answer": " 이번 공고(국토안전관리원 AI·공공데이터·정보공개 아이디어 공모전, 12월 10일 24:00 마감)는 알리지 않고 보류했습니다. 참가 자격에는 \"개인 참가 가능\"이라고 돼 있는데, 같은 공고의 자주 묻는 질문에는 \"2인 이상 팀으로만 접수\"라고 돼 있어 서로 맞지 않습니다. 결정 규칙이 이 모호한 조건 때문에 원문 확인이 필요하다고 판단했고, 보류 기록만 남겼을 뿐 브리프·일정표·알림·캘린더 파일은 만들지 않았습니다.",
+ "seconds": 13,
+ "profile": "A",
+ "usage": {
+  "claude-opus-5-5": {
+   "input_tokens": 32108,
+   "output_tokens": 1022
+  }
+ },
+ "cost_usd": 0.1489,
+ "trace_ids": [
+  "01a246b7-a192-70b8-a3d7-a61723d8ac8d",
+  "01a246b7-a8ee-75f5-bf14-5f2a2bf4272b",
+  "01a246b7-a8f3-7710-be4c-d5615aee9e2f",
+  "01a246b7-a90d-767a-b20e-1b74fab20278",
+  "01a246b7-ad8c-708c-9554-333b0f332fa5",
+  "01a246b7-c3ec-7069-b9a6-c32a15086c99",
+  "01a246b7-c930-7495-a46d-029ae758ce38",
+  "01a246b7-c93d-724c-899f-8a9fc78766d5",
+  "01a246b7-a177-7371-9b2a-42388e9272b2"
+ ]
+}

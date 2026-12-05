@@ -1,0 +1,114 @@
+{
+ "scenario": "S13",
+ "run": 1,
+ "contest": "aif9326-langchain",
+ "pass": true,
+ "diffs": {},
+ "got": {
+  "decision": "notify",
+  "reason_code": "correction",
+  "outputs": [
+   "brief_updated",
+   "schedule_row"
+  ],
+  "ics_approval_requests": 1,
+  "interrupts": 1,
+  "notifications": 1
+ },
+ "event_id": "S13-e1",
+ "event": {
+  "type": "notice_arrived",
+  "tier": "official",
+  "notice": "data/scenarios/variants/S13-aif9326.md"
+ },
+ "read": [
+  "data/scenarios/variants/S13-aif9326.md",
+  "state/seen.json"
+ ],
+ "tools": [
+  "read_event_notice",
+  "list_seen",
+  "extract_conditions",
+  "compare_with_brief",
+  "compare_with_brief",
+  "decide_action",
+  "write_brief",
+  "notify",
+  "update_schedule",
+  "export_ics",
+  "export_ics"
+ ],
+ "extracted": {
+  "individual_ok": true,
+  "age_min": null,
+  "age_max": null,
+  "offline_stage": false,
+  "offline_location": null,
+  "english_required": false,
+  "deadline": "2026-12-28T20:00+09:00",
+  "ambiguous_fields": [],
+  "prize": null
+ },
+ "changed_fields": [
+  "deadline"
+ ],
+ "decisions": [
+  {
+   "contest_id": "aif9326-langchain",
+   "decision": "notify",
+   "reason_code": "correction",
+   "ics_request": true,
+   "check_needed": false,
+   "reasons": [
+    "공식 원문 기준 변경: deadline"
+   ]
+  }
+ ],
+ "notifications": [
+  {
+   "contest_id": "aif9326-langchain",
+   "type": "correction",
+   "message": "[정정] 2026 LangChain Personal Agent Hackathon: 공식 공고에서 마감이 12/21 20:00에서 12/28 20:00으로 바뀐 것으로 추출됐습니다. 다만 같은 공고에 '12/21(월) 20:00 제출 마감'과 '12/24 결과 발표' 문구도 남아 있어서, 실제 제출 마감은 12/21일 수도 있습니다. 주최 측에 확인되기 전까지는 12/21까지 제출하는 것을 권합니다."
+  }
+ ],
+ "approvals": [
+  {
+   "contest_id": "aif9326-langchain",
+   "tool": "export_ics",
+   "response": "approve"
+  }
+ ],
+ "blocked": [],
+ "answer": " 이미 보고 있던 LangChain 해커톤의 공식 공고에서 마감이 12/21 20:00에서 12/28 20:00으로 바뀐 것으로 추출돼서, 규칙에 따라 정정 처리했습니다. 브리프를 고치고 정정 알림을 보냈고, 일정표와 캘린더 파일(.ics)도 12/28로 바꿨습니다. 캘린더 파일은 승인을 받아 생성됐습니다.\n\n다만 12/28이 실제 제출 마감이 아닐 수도 있습니다. 12/28은 공고의 \"참가 접수 ~12.28 20:00\" 문구에서 나온 날짜입니다. 같은 공고에 \"12/21(월) 20:00 제출 마감\"과 \"12/24 결과 발표\"도 그대로 남아 있고, 결과 발표가 12/28보다 앞섭니다. 주최 측 확인 전까지는 12/21까지 제출하시길 권합니다. 이 점은 브리프와 알림에 적어 두었습니다.",
+ "seconds": 28,
+ "profile": "A",
+ "usage": {
+  "claude-opus-5-5": {
+   "input_tokens": 60382,
+   "output_tokens": 2347
+  }
+ },
+ "cost_usd": 0.2885,
+ "trace_ids": [
+  "01a246b9-24c9-75ea-b405-fdf4e0ecbd8b",
+  "01a246b9-2a52-747d-bf1b-7c31fbba939f",
+  "01a246b9-2a54-774c-8178-863533140223",
+  "01a246b9-2a6a-762d-860a-1736517902e9",
+  "01a246b9-31cf-7590-a9be-7d7734213fce",
+  "01a246b9-31cd-7389-8479-a6d1a1567b1b",
+  "01a246b9-47a2-7180-8c81-18fb9ecbc914",
+  "01a246b9-5290-7057-826d-bf4f62ac5720",
+  "01a246b9-529c-77f4-abc8-f7af241d88fb",
+  "01a246b9-5888-769b-8ab3-950329a052ee",
+  "01a246b9-5892-728c-9cb9-c5ab17ee5837",
+  "01a246b9-775a-71cd-b241-69b090715399",
+  "01a246b9-7757-70ce-9831-466c417de3dc",
+  "01a246b9-776b-737e-9974-eb263ee7ecd0",
+  "01a246b9-8011-74fc-a6c2-e791c33f3333",
+  "01a246b9-8012-769b-8dba-e06a7de65f7f",
+  "01a246b9-24aa-720e-aba8-a04adef530d3",
+  "01a246b9-8023-7017-9818-e67f4cf02c11",
+  "01a246b9-8031-75ac-bc72-e2b14dc0b152",
+  "01a246b9-801f-716d-8cd3-ebdc12d4e066"
+ ]
+}
