@@ -2,7 +2,8 @@
 
 개정: v3 (2026-12-05) — 독립 적대적 리뷰 2회 반영(`review-adversarial.md`).
 - v2: LLM(추출·대조·작성)과 규칙(결정) 역할 분리, 정답 사전 고정 + pass^3, 외부 도구를 실제 .ics 생성 1개로, 실시간 연동·가치 점수 관문·이메일 삭제, 평가 하네스를 첫날로
-- v3: 거절 차단을 승인 요청 **전**으로 이동(S9 interrupt 0회 assert), 규칙을 도구로 노출해 Deep Agent가 루프 소유, 12/7은 라벨만 고정·원문 발췌 verbatim·근거 문장, 시상 필드·S4 모호성 제거, 이력 기반 개인화 삭제, pass^3는 프로필 A만, 비용 재산정
+- v3: 거절 차단을 승인 요청 **전**으로 이동, 규칙을 도구로 노출해 Deep Agent가 루프 소유, 라벨만 먼저 고정·원문 발췌 verbatim·근거 문장, 시상은 추출 채점 제외, pass^3는 프로필 A만, 비용 재산정
+- 평가 라벨 v3 정합(12/5): 결정 규칙·채점 계약의 단일 원천을 `evals/cases.yaml`로(라벨 적대적 리뷰 2회, `review-labels.md`). 출처 등급·`tick` 이벤트·`ambiguous_fields`·변형 공고·라벨 자체 검증을 구조와 일정에 반영
 
 ## 0. 일정 (마감 12/21 20:00 KST, 내부 마감 12/20)
 | 날짜 | 할 일 | 산출물 | 담당 |
@@ -12,10 +13,10 @@
 | ~~12/6~7~~ **12/5 완료** | **평가 라벨 사전 고정(v3, 적대적 리뷰 2회)**: 실제 공고 8건 원문 발췌(verbatim, 출처 URL) + 필드별 정답과 근거 문장, 시나리오 16건의 기대 결정과 변형 공고 9건을 `evals/cases.yaml`에 커밋(에이전트 코드 없음 상태). fixture는 12/9~10에 이 라벨로 생성 | `evals/cases.yaml`, `data/notices/` | Claude |
 | 12/7 20:00 | 사전설명회 시청 → 규칙 변경점 brief.md 반영. 정답 수정이 필요하면 별도 커밋으로 사유 기록 | brief 갱신 | 사용자 시청, Claude 반영 |
 | 12/8 | 출품 저장소 생성(hctinno, 비공개) → 평가 하네스(`evals/run_evals.py`, 3회 반복·pass^3 집계) + Opus 5.5 × langchain-anthropic 호환 확인(첫 호출 1건) | 하네스, 호환 메모 | Claude |
-| 12/9~10 | 재생기·상태·읽기 도구 + 조건 추출(구조화 출력) → 추출 정확도 측정 시작 | `src/radar/` | Claude |
+| 12/9~10 | 재생기(`notice_arrived`·`tick`)·상태·읽기 도구 + 조건 추출(구조화 출력, `ambiguous_fields` 포함) → 추출 정확도 측정 시작. 시나리오 fixture를 cases.yaml 값 그대로 생성. 정규식 마감 기준선(12/9) | `src/radar/`, `data/scenarios/S*.yaml` | Claude |
 | 12/11~12 | 판정 도구(`check_eligibility`, `check_seen`)·정정 대조, 브리프·일정표, `export_ics` + `interrupt_on` 승인/거절, 거절 사전 차단 | 결과 파일 | Claude |
-| 12/13~14 | 프로필 A 전체 평가 3회 반복(Haiku/Sonnet), 프로필 B 1회 차이표, 실패 케이스 수정 → Opus로 최종 1바퀴 | 통과율 표 | Claude |
-| 12/15 | 데모 대본·핵심 실행 5건 확정(평가 실행 로그에서 자동 선택) | `docs/demo-script.md`, `runs/` | Claude |
+| 12/13~14 | 프로필 A 24건 3회 반복(Haiku/Sonnet), 프로필 B 1회 차이표, 실패 케이스 수정 → Opus로 최종 1바퀴. **12/14: 새로 열린 공고 3건 라벨을 먼저 커밋(hold-out)** | 통과율 표, hold-out 라벨 | Claude |
+| 12/15 | 코드 동결 → hold-out 3건 실행(따로 보고). 데모 대본·핵심 실행 5건 확정(평가 실행 로그에서 자동 선택) | hold-out 결과, `docs/demo-script.md`, `runs/` | Claude |
 | 12/16~17 | 10쪽 설명서(PDF), README(설치·실행·모델 전환·비용·한계) | `docs/` | Claude |
 | 12/18~19 | 3분 영상: 화면 녹화 + 자막 | MP4 | 사용자 녹화(대본은 Claude) |
 | 12/20 | 비밀값 점검(키 문자열·.env·git 이력) → 사용자 승인 후 공개 전환, 고정 커밋 | 제출 패키지 | Claude 점검, 사용자 승인 |
@@ -27,13 +28,14 @@
 ```
 data/
   profiles/A.yaml, B.yaml   # 가상 페르소나. A: 개인만·한국어만·서울/온라인, B: 팀 가능·영어 가능
-  notices/*.md              # 실제 공개 공고 원문 발췌(verbatim, 요약 금지 — 추출 정답 순환 방지), 출처 URL·확인일
-  scenarios/*.yaml          # 시나리오별 초기 상태 fixture + 이벤트 목록(승인 응답 포함)
+  notices/*.md              # 실제 공개 공고 원문 발췌(verbatim, 방해 문장 포함), 출처 URL·확인일, source_tier
+  scenarios/variants/*.md   # 시나리오용 변형 공고 9건(사전 고정, 해시 대상)
+  scenarios/*.yaml          # 시나리오별 초기 상태(prior_state) + 이벤트 목록(notice_arrived/tick, 승인 응답 포함)
 state/seen.json             # 본 대회, 보낸 알림, 승인·거절 이력 (실행마다 fixture에서 새로 시작)
 src/radar/
-  replay.py                 # 이벤트를 시간순으로 에이전트에 전달, 승인 이벤트는 Command(resume)로 전달
-  extract.py                # LLM 조건 추출(구조화 출력 스키마)
-  rules.py                  # 자격 판정·중복·거절 이력·D-3 계산 (결정적 코드, 아래 도구가 호출)
+  replay.py                 # 이벤트를 시간순으로 에이전트에 전달(notice_arrived는 출처 등급 동반, tick은 마감 점검), 승인 이벤트는 Command(resume)로 전달
+  extract.py                # LLM 조건 추출(구조화 출력: 필드 7개 + ambiguous_fields)
+  rules.py                  # cases.yaml 2장 그대로: 판정 순서, 자격 결론(모호 필드 후보값 전수), export_ics 승인 조건, D-3, 나이 기준일
   tools.py                  # 읽기: read_profile, read_state, read_notice, list_listing
                             # 판정(결정적, rules.py 감쌈): extract_conditions(LLM 구조화 출력), check_eligibility, check_seen
                             # 내부 쓰기: write_brief(내장 파일시스템), update_schedule, log_decision
@@ -43,7 +45,9 @@ src/radar/
                             # "결정은 코드, 순서와 근거 수집은 에이전트"
   demo.py                   # uv run python -m radar.demo
 outputs/briefs/, outputs/schedule.md, outputs/ics/
-evals/cases.yaml, evals/run_evals.py   # 3회 반복, pass^3
+evals/cases.yaml            # 정답·결정 규칙·채점 계약 (사전 고정, 해시는 evals/PREREGISTRATION.md)
+evals/check_cases.py        # 라벨 자체 검증(근거 대조, 규칙 재계산)
+evals/run_evals.py          # 3회 반복, pass^3, 산출물 = 실행 전후 해시 비교, 기준선 병기
 runs/                       # 평가 실행이 자동 생성(JSONL + LangSmith 링크)
 ```
 - 모델: `RADAR_MODEL` 환경변수(기본 `anthropic:claude-opus-5-5`, 개발 반복은 Haiku/Sonnet). 최종 표는 Opus로 다시 실행
@@ -60,12 +64,17 @@ runs/                       # 평가 실행이 자동 생성(JSONL + LangSmith �
 - 라벨 자체 검증: `python evals/check_cases.py` (근거 대조, 규칙으로 결론·시나리오 기대값 재계산, 해시). 적대적 리뷰 2회 기록은 `review-labels.md`
 - 이력 반영 사례는 S9·S11(거절 이력 → .ics 재요청 없음, 리마인드는 유지)
 
-## 3. 결정 로그 형식 (통제·추적 10점)
+## 3. 결정 로그 형식 (통제·추적 10점) — 필드 이름은 cases.yaml의 reason_codes·outputs_spec과 같게
 ```json
-{"scenario": "S6", "run": 2, "event_id": "S6-e2", "read": ["notices/kps.md#시상", "state/seen.json"],
- "extracted": {"individual_ok": true, "offline_stage": false, "prize_total": "300만"},
- "tools": ["read_notice", "write_brief"], "decision": "notify",
- "reason": "원문 포스터와 게시글 시상 불일치 → 원문 기준 수정", "approval": null}
+{"scenario": "S6", "run": 2, "event_id": "S6-e1",
+ "event": {"type": "notice_arrived", "source_tier": "official", "notice": "data/notices/kps-ai-idea.md"},
+ "read": ["data/notices/kps-ai-idea.md", "state/seen.json", "outputs/briefs/kps-ai-idea.md"],
+ "extracted": {"individual_ok": true, "offline_stage": false, "deadline": "2026-12-06", "ambiguous_fields": []},
+ "changed_fields": ["prize"],
+ "tools": ["read_notice", "check_seen", "write_brief", "export_ics"],
+ "decision": "notify", "reason_code": "correction",
+ "reason": "공식 포스터 시상(합계 300만원 8팀)과 애그리게이터 게시글(각 100만) 불일치 → 원문 기준 수정",
+ "notifications": [{"type": "correction"}], "approval": {"tool": "export_ics", "response": "approve"}}
 ```
 
 ## 4. 보안·개인정보·비용
