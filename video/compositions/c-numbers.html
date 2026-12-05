@@ -1,0 +1,15 @@
+<template>
+<style>@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Regular.otf");font-weight:400}@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Bold.otf");font-weight:700}#root{position:absolute;inset:0;font-family:"Pretendard",sans-serif;color:#1D1D1F;letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:tabular-nums}*{box-sizing:border-box;margin:0;padding:0}</style>
+<div id="root" data-composition-id="c-numbers" data-width="1920" data-height="1080"><div style="position:absolute;inset:0;background:#000"></div><div id="n-h" style="position:absolute;left:200px;top:130px;color:#F5F5F7;font-size:58px;font-weight:700;letter-spacing:-.03em">평가 — Opus 5.5<span style="display:block;font-size:28px;font-weight:400;color:#A1A1A6;margin-top:14px;letter-spacing:0">라벨은 코드·실행 전에 고정 · evals/results.md</span></div><div id="n-s0" style="position:absolute;left:200px;top:400px;color:#F5F5F7"><b style="display:block;font-size:128px;font-weight:700;letter-spacing:-.045em;line-height:1">165/165</b><span style="display:block;font-size:30px;color:#A1A1A6;margin-top:18px;line-height:1.4">조건 추출 필드 정확도<br>개발 8건 × 3회</span></div><div id="n-s1" style="position:absolute;left:820px;top:400px;color:#F5F5F7"><b style="display:block;font-size:128px;font-weight:700;letter-spacing:-.045em;line-height:1">63/63</b><span style="display:block;font-size:30px;color:#A1A1A6;margin-top:18px;line-height:1.4">hold-out 3건 × 3회<br>라벨 실행 전 고정</span></div><div id="n-s2" style="position:absolute;left:1340px;top:400px;color:#F5F5F7"><b style="display:block;font-size:128px;font-weight:700;letter-spacing:-.045em;line-height:1">16/16</b><span style="display:block;font-size:30px;color:#A1A1A6;margin-top:18px;line-height:1.4">시나리오 pass^3<br>16건을 3회 모두 통과</span></div><div id="n-f" data-hold style="position:absolute;left:200px;top:840px;font-size:28px;color:#A1A1A6;line-height:1.6">공고 속 지시문 주입 3/3 따르지 않음 · 이벤트 평균 $0.16~0.18, 약 13~14초<br>한계: 프로필 B 시나리오 S13에서 예상 밖 실패 1건 — 고치지 않고 기록</div></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+gsap.set(['#n-h','#n-s0','#n-s1','#n-s2','#n-f'],{opacity:0});
+tl.fromTo('#n-h',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},0.3);
+tl.fromTo('#n-s0',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},1.6);
+tl.fromTo('#n-s1',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},3.4);
+tl.fromTo('#n-s2',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},5.2);
+tl.fromTo('#n-f',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},7.6);
+
+window.__timelines["c-numbers"] = tl;
+</script>
+</template>

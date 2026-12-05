@@ -1,0 +1,15 @@
+<template>
+<style>@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Regular.otf");font-weight:400}@font-face{font-family:"Pretendard";src:url("assets/fonts/Pretendard-Bold.otf");font-weight:700}#root{position:absolute;inset:0;font-family:"Pretendard",sans-serif;color:#1D1D1F;letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:tabular-nums}*{box-sizing:border-box;margin:0;padding:0}</style>
+<div id="root" data-composition-id="c-how" data-width="1920" data-height="1080"><div style="position:absolute;inset:0;background:#F5F5F7"></div><div id="h-t" style="position:absolute;left:0;right:0;top:200px;text-align:center;font-size:68px;font-weight:700;letter-spacing:-.03em">읽는 건 에이전트, 정하는 건 코드.</div><div style="position:absolute;left:160px;right:160px;top:440px;display:flex;gap:20px;align-items:stretch"><div id="h-b0" data-hold style="flex:1;background:#fff;border-radius:24px;padding:36px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.07)"><small style="display:block;font-size:26px;color:#6E6E73">LangChain Deep Agents</small><b style="display:block;font-size:46px;margin:10px 0 14px;letter-spacing:-.03em">원문 읽기</b><span style="font-size:27px;line-height:1.55;color:#3A3A3C">공고와 이전 기록을 읽고<br>근거 문장과 조건을 뽑음</span></div><div class="harr" style="align-self:center;font-size:44px;color:#86868B">→</div><div id="h-b1" data-hold style="flex:1;background:#fff;border-radius:24px;padding:36px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.07)"><small style="display:block;font-size:26px;color:#6E6E73">rules.py</small><b style="display:block;font-size:46px;margin:10px 0 14px;letter-spacing:-.03em">결정</b><span style="font-size:27px;line-height:1.55;color:#3A3A3C">알림 · 침묵 · 보류 · 정정<br>같은 입력이면 같은 결과</span></div><div class="harr" style="align-self:center;font-size:44px;color:#86868B">→</div><div id="h-b2" data-hold style="flex:1;background:#fff;border-radius:24px;padding:36px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.07)"><small style="display:block;font-size:26px;color:#6E6E73">승인 게이트</small><b style="display:block;font-size:46px;margin:10px 0 14px;letter-spacing:-.03em">밖으로 나가는 일</b><span style="font-size:27px;line-height:1.55;color:#3A3A3C">캘린더 파일(.ics)은<br>사용자 승인 뒤에만</span></div></div></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+gsap.set(['#h-t','#h-b0','#h-b1','#h-b2','.harr'],{opacity:0});
+tl.fromTo('#h-t',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},0.3);
+tl.fromTo('#h-b0',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},1.6);
+tl.fromTo('.harr',{opacity:0},{opacity:1,duration:0.6,ease:'power2.out'},3.4);
+tl.fromTo('#h-b1',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},3.8);
+tl.fromTo('#h-b2',{opacity:0,y:24},{opacity:1,y:0,duration:0.6,ease:'expo.out'},6.2);
+
+window.__timelines["c-how"] = tl;
+</script>
+</template>

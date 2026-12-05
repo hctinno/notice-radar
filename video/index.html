@@ -5,38 +5,22 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "Malgun"; src: url("assets/fonts/malgun.ttf"); font-weight: 400; }
-      @font-face { font-family: "Malgun"; src: url("assets/fonts/malgunbd.ttf"); font-weight: 700; }
-      :root {
-        --ground: #0e1a2b;
-        --card: #15253b;
-        --line: #24384f;
-        --ink: #eaf0f6;
-        --dim: #93a4b8;
-        --accent: #f4b740;
-      }
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      html, body {
-        margin: 0; width: 1920px; height: 1080px; overflow: hidden;
-        background: var(--ground);
-      }
-      #root { width: 100%; height: 100%; font-family: "Malgun", sans-serif; color: var(--ink); }
-      #ground { position: absolute; inset: 0; background: var(--ground); }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+      #root { width: 100%; height: 100%; }
+      #ground { position: absolute; inset: 0; background: #fff; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="175" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="178" data-width="1920" data-height="1080">
       <div id="ground"></div>
-      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
-        data-start="0" data-duration="18" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="how" data-composition-id="how" data-composition-src="compositions/how.html"
-        data-start="18" data-duration="24" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="demo" data-composition-id="demo" data-composition-src="compositions/demo.html"
-        data-start="42" data-duration="90" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="results" data-composition-id="results" data-composition-src="compositions/results.html"
-        data-start="132" data-duration="24" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="numbers" data-composition-id="numbers" data-composition-src="compositions/numbers.html"
-        data-start="156" data-duration="19" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-c-hook" data-composition-id="c-hook" data-composition-src="compositions/c-hook.html" data-start="0" data-duration="12" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-c-intro" data-composition-id="c-intro" data-composition-src="compositions/c-intro.html" data-start="12" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-c-days" data-composition-id="c-days" data-composition-src="compositions/c-days.html" data-start="22" data-duration="102" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-c-persona" data-composition-id="c-persona" data-composition-src="compositions/c-persona.html" data-start="124" data-duration="16" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-c-how" data-composition-id="c-how" data-composition-src="compositions/c-how.html" data-start="140" data-duration="14" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-c-numbers" data-composition-id="c-numbers" data-composition-src="compositions/c-numbers.html" data-start="154" data-duration="16" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="h-c-end" data-composition-id="c-end" data-composition-src="compositions/c-end.html" data-start="170" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
