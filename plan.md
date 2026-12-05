@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **12/6(일)까지** | AIFactory 참가 신청 + Luma 등록 (1인 팀) | 등록 완료 | 사용자 |
 | 12/6~7 | Anthropic·LangSmith 키 발급 → `.env` | `.env` (커밋 금지) | 사용자 |
-| ~~12/6~7~~ **12/5 완료** | **평가 라벨 사전 고정(v3, 적대적 리뷰 2회)**: 실제 공고 8건 원문 발췌(verbatim, 출처 URL) + 필드별 정답과 근거 문장, 시나리오 10건의 기대 결정 1개씩을 `evals/cases.yaml`에 커밋(에이전트 코드 없음 상태). fixture는 12/9~10에 이 라벨로 생성 | `evals/cases.yaml`, `data/notices/` | Claude |
+| ~~12/6~7~~ **12/5 완료** | **평가 라벨 사전 고정(v3, 적대적 리뷰 2회)**: 실제 공고 8건 원문 발췌(verbatim, 출처 URL) + 필드별 정답과 근거 문장, 시나리오 16건의 기대 결정과 변형 공고 9건을 `evals/cases.yaml`에 커밋(에이전트 코드 없음 상태). fixture는 12/9~10에 이 라벨로 생성 | `evals/cases.yaml`, `data/notices/` | Claude |
 | 12/7 20:00 | 사전설명회 시청 → 규칙 변경점 brief.md 반영. 정답 수정이 필요하면 별도 커밋으로 사유 기록 | brief 갱신 | 사용자 시청, Claude 반영 |
 | 12/8 | 출품 저장소 생성(hctinno, 비공개) → 평가 하네스(`evals/run_evals.py`, 3회 반복·pass^3 집계) + Opus 5.5 × langchain-anthropic 호환 확인(첫 호출 1건) | 하네스, 호환 메모 | Claude |
 | 12/9~10 | 재생기·상태·읽기 도구 + 조건 추출(구조화 출력) → 추출 정확도 측정 시작 | `src/radar/` | Claude |
