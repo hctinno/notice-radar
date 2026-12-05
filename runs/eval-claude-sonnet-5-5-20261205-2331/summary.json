@@ -1,0 +1,15 @@
+{
+ "model": "anthropic:claude-sonnet-5-5",
+ "repeat": 1,
+ "scenarios": 6,
+ "pass_1run": "5/6",
+ "pass^1": "5/6",
+ "failed": [
+  "S13"
+ ],
+ "by_base_notice": {
+  "smartcity-track01": "3/3",
+  "kps-ai-idea": "2/2",
+  "aif9326-langchain": "0/1"
+ }
+}

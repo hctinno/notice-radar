@@ -1,0 +1,21 @@
+[project]
+name = "radar"
+version = "0.1.0"
+description = "공고 레이더 — 공모전 공고 이벤트를 받아 자격을 판정하고, 필요할 때만 알리는 Deep Agents 퍼스널 에이전트"
+requires-python = ">=3.12"
+dependencies = [
+    "deepagents>=0.7.44",
+    "langchain-anthropic>=1.9.0",
+    "langsmith>=0.16.8",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

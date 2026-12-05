@@ -1,0 +1,289 @@
+{
+ "summary": {
+  "model": "anthropic:claude-haiku-5-5",
+  "repeat": 1,
+  "field_accuracy": "54/55 (98.2%)",
+  "case_pass_1run": "6/8",
+  "pass^1": "6/8",
+  "conclusion_A": "7/8",
+  "baseline_all_default": {
+   "field_accuracy": "37/55 (67.3%)",
+   "conclusion_A": "5/8",
+   "computed": "2026-12-05"
+  },
+  "tokens": {
+   "input": 19400,
+   "output": 3955
+  },
+  "seconds": 24
+ },
+ "rows": [
+  {
+   "id": "aif9326-langchain",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_min": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": true
+   },
+   "conclusion": {
+    "A": "eligible",
+    "B": "eligible"
+   },
+   "conclusion_ok": true,
+   "pass": true,
+   "got": {
+    "individual_ok": true,
+    "age_min": null,
+    "age_max": null,
+    "offline_stage": false,
+    "offline_location": null,
+    "english_required": false,
+    "deadline": "2026-12-21T20:00+09:00",
+    "ambiguous_fields": []
+   },
+   "usage": {
+    "input_tokens": 2483,
+    "output_tokens": 498
+   }
+  },
+  {
+   "id": "aladdinx",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_min": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": true
+   },
+   "conclusion": {
+    "A": "eligible",
+    "B": "eligible"
+   },
+   "conclusion_ok": true,
+   "pass": true,
+   "got": {
+    "individual_ok": true,
+    "age_min": null,
+    "age_max": null,
+    "offline_stage": true,
+    "offline_location": "서울",
+    "english_required": false,
+    "deadline": "2026-12-20",
+    "ambiguous_fields": []
+   },
+   "usage": {
+    "input_tokens": 2409,
+    "output_tokens": 447
+   }
+  },
+  {
+   "id": "smartcity-track01",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_min": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": true
+   },
+   "conclusion": {
+    "A": "hold/ambiguous_field",
+    "B": "eligible"
+   },
+   "conclusion_ok": false,
+   "pass": false,
+   "got": {
+    "individual_ok": true,
+    "age_min": null,
+    "age_max": null,
+    "offline_stage": false,
+    "offline_location": null,
+    "english_required": false,
+    "deadline": "2026-12-14T18:00+09:00",
+    "ambiguous_fields": [
+     "individual_ok"
+    ]
+   },
+   "usage": {
+    "input_tokens": 2275,
+    "output_tokens": 529
+   }
+  },
+  {
+   "id": "kps-ai-idea",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_min": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": true
+   },
+   "conclusion": {
+    "A": "eligible",
+    "B": "eligible"
+   },
+   "conclusion_ok": true,
+   "pass": true,
+   "got": {
+    "individual_ok": true,
+    "age_min": null,
+    "age_max": null,
+    "offline_stage": false,
+    "offline_location": null,
+    "english_required": false,
+    "deadline": "2026-12-06",
+    "ambiguous_fields": []
+   },
+   "usage": {
+    "input_tokens": 2334,
+    "output_tokens": 499
+   }
+  },
+  {
+   "id": "dacon-hitl",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_min": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": false
+   },
+   "conclusion": {
+    "A": "hold/offline_location_unknown",
+    "B": "eligible"
+   },
+   "conclusion_ok": true,
+   "pass": false,
+   "got": {
+    "individual_ok": true,
+    "age_min": null,
+    "age_max": null,
+    "offline_stage": true,
+    "offline_location": "unknown",
+    "english_required": false,
+    "deadline": "2026-01-04T10:00+09:00",
+    "ambiguous_fields": []
+   },
+   "usage": {
+    "input_tokens": 2507,
+    "output_tokens": 481
+   }
+  },
+  {
+   "id": "seoul-night-hackathon",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_min": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": true
+   },
+   "conclusion": {
+    "A": "ineligible/team_required",
+    "B": "eligible"
+   },
+   "conclusion_ok": true,
+   "pass": true,
+   "got": {
+    "individual_ok": false,
+    "age_min": 15,
+    "age_max": 39,
+    "offline_stage": true,
+    "offline_location": "서울",
+    "english_required": false,
+    "deadline": "2026-12-07",
+    "ambiguous_fields": []
+   },
+   "usage": {
+    "input_tokens": 2483,
+    "output_tokens": 527
+   }
+  },
+  {
+   "id": "kalis-ai-idea",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_min": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": true
+   },
+   "conclusion": {
+    "A": "eligible",
+    "B": "eligible"
+   },
+   "conclusion_ok": true,
+   "pass": true,
+   "got": {
+    "individual_ok": true,
+    "age_min": null,
+    "age_max": null,
+    "offline_stage": false,
+    "offline_location": null,
+    "english_required": false,
+    "deadline": "2026-12-10T24:00+09:00",
+    "ambiguous_fields": []
+   },
+   "usage": {
+    "input_tokens": 2366,
+    "output_tokens": 439
+   }
+  },
+  {
+   "id": "twilio-voice-ai",
+   "run": 1,
+   "fields": {
+    "individual_ok": true,
+    "age_max": true,
+    "offline_stage": true,
+    "offline_location": true,
+    "english_required": true,
+    "deadline": true
+   },
+   "conclusion": {
+    "A": "ineligible/english_required",
+    "B": "eligible"
+   },
+   "conclusion_ok": true,
+   "pass": true,
+   "got": {
+    "individual_ok": true,
+    "age_min": null,
+    "age_max": null,
+    "offline_stage": false,
+    "offline_location": null,
+    "english_required": true,
+    "deadline": "2027-01-25T17:00-08:00",
+    "ambiguous_fields": [
+     "age_min"
+    ]
+   },
+   "usage": {
+    "input_tokens": 2543,
+    "output_tokens": 535
+   }
+  }
+ ]
+}

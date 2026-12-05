@@ -1,0 +1,22 @@
+{
+ "model": "anthropic:claude-sonnet-5-5",
+ "repeat": 1,
+ "scenarios": 16,
+ "pass_1run": "12/16",
+ "pass^1": "12/16",
+ "failed": [
+  "S6",
+  "S7",
+  "S9",
+  "S13"
+ ],
+ "by_base_notice": {
+  "smartcity-track01": "3/4",
+  "seoul-night-hackathon": "1/1",
+  "kalis-ai-idea": "3/3",
+  "kps-ai-idea": "3/5",
+  "flip48-chungju": "1/1",
+  "aladdinx": "1/1",
+  "aif9326-langchain": "0/1"
+ }
+}

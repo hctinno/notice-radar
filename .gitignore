@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+# 실행할 때마다 새로 생기는 상태·산출물(평가 기록은 runs/에서 골라 커밋)
+state/
+outputs/
+runs/tmp/

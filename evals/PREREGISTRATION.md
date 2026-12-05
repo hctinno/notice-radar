@@ -1,6 +1,6 @@
 # 평가 라벨 사전 고정 기록
 
-- 고정일: 2026-12-05 (에이전트 코드 작성 전. 코드 착수 12/8)
+- 고정일: 2026-12-05 (에이전트 코드 작성 전. 코드는 같은 날 이 고정 커밋 뒤에 착수 — 사용자 지시로 12/8에서 앞당김, `DEVLOG.md`)
 - 대상: `evals/cases.yaml`(v3), `data/notices/*.md`(8건), `data/scenarios/variants/*.md`(9건) — 18개 파일
 - SHA-256(파일 경로 + 내용, 줄바꿈 LF 정규화, 경로순 연결): `e85ba8c6ed79a25263fb3debb93429e309077bc457c98fcafe80b68dc50c1ba8`
 - 재계산: `python evals/check_cases.py` → `evals/check_report.txt` 마지막 줄
