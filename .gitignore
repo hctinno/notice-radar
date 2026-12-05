@@ -4,3 +4,4 @@ __pycache__/
 state/
 outputs/
 runs/tmp/
+demo_out/
