@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgun.ttf"); font-weight: 400; }
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgunbd.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; font-family: "Malgun", sans-serif; color: #eaf0f6; letter-spacing: -0.01em; }
+    #root .acc { color: #f4b740; }
+    #root .dim { color: #93a4b8; }
+    #root .mono { font-family: "JetBrains Mono", "Malgun", monospace; letter-spacing: 0; }
+    #r-head { position: absolute; left: 200px; top: 112px; width: 1520px; font-size: 56px; font-weight: 700; }
+    .r-file { position: absolute; background: #15253b; border: 1px solid #24384f; border-radius: 6px; padding: 0 36px 28px; }
+    .r-path { font-size: 40px; color: #93a4b8; padding: 20px 0 18px; border-bottom: 1px solid #24384f; margin: 0 -36px 22px; padding-left: 36px; }
+    #r-brief { left: 200px; top: 210px; width: 940px; height: 750px; }
+    #r-brief .l { font-size: 42px; line-height: 1.5; }
+    #r-brief .h1 { font-size: 50px; font-weight: 700; margin-bottom: 8px; }
+    #r-brief .h2 { font-size: 44px; font-weight: 700; margin-top: 18px; }
+    #r-sched { left: 1200px; top: 210px; width: 520px; height: 750px; }
+    #r-sched .l { font-size: 42px; line-height: 1.5; }
+    #r-sched .old { font-size: 44px; color: #93a4b8; text-decoration: line-through; margin-top: 34px; }
+    #r-sched .new { font-size: 50px; font-weight: 700; color: #f4b740; }
+    #r-sched .src { font-size: 40px; color: #93a4b8; line-height: 1.45; margin-top: 30px; }
+    #r-log { left: 200px; top: 210px; width: 1520px; height: 750px; }
+    #r-log .l { font-size: 40px; line-height: 1.5; margin-bottom: 14px; }
+    #r-log .k { color: #93a4b8; }
+    #r-trace { font-size: 40px; color: #93a4b8; margin-top: 30px; line-height: 1.45; }
+    #r-head, #root .r-file, #r-brief .l, #r-sched .l, #r-sched .old, #r-sched .new, #r-sched .src, #r-log .l, #r-trace { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="results" data-width="1920" data-height="1080">
+    <div id="r-head">결과물 — 데모가 남긴 실제 파일</div>
+
+    <div class="r-file" id="r-brief">
+      <div class="r-path mono">outputs/briefs/smartcity-track01.md</div>
+      <div class="l h1" id="r-b1"># 국민 AI 아이디어</div>
+      <div class="l" id="r-b2">- 개인 참가: 가능</div>
+      <div class="l" id="r-b3">- 현장 단계: 없음</div>
+      <div class="l" id="r-b3b">- 영어 제출: 불필요</div>
+      <div class="l" id="r-b4">- 접수 마감: 2026-12-18T18:00+09:00</div>
+      <div class="l h2" id="r-b6">## 변경점</div>
+      <div class="l" id="r-b7">- 접수 마감: 2026-12-14T18:00+09:00<br />&nbsp;&nbsp;→ <span class="acc">2026-12-18T18:00+09:00</span></div>
+    </div>
+
+    <div class="r-file" id="r-sched" data-hold="reading">
+      <div class="r-path mono">outputs/schedule.md</div>
+      <div class="l" id="r-s1">smartcity-track01<br />국민 AI 아이디어</div>
+      <div class="old" id="r-s2">2026-12-14 18:00</div>
+      <div class="new" id="r-s3">2026-12-18<br />18:00</div>
+      <div class="src" id="r-s4">이벤트 3에서 넣고,<br />이벤트 5 정정으로<br />고침</div>
+    </div>
+
+    <div class="r-file" id="r-log" data-hold="reading">
+      <div class="r-path mono">decisions.jsonl — 이벤트 5 (12/02, 마감 정정)</div>
+      <div class="l mono" id="r-l1"><span class="k">tools:</span> read_event_notice → list_seen → extract_conditions → compare_with_brief → compare_with_brief → decide_action → write_brief → notify → update_schedule</div>
+      <div class="l mono" id="r-l2"><span class="k">decision:</span> notify / correction</div>
+      <div class="l mono" id="r-l3"><span class="k">changed_fields:</span> ["deadline"]</div>
+      <div class="l mono" id="r-l4"><span class="k">approvals:</span> <span class="acc">[]</span>  <span class="dim">← 거절 이력이 있어 승인 요청을 만들지 않음</span></div>
+      <div id="r-trace">평가 실행은 LangSmith trace로도 남겼다 — trace id는 runs/key/README.md</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const inn = (s, t, d = 0.55) => tl.fromTo(s, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "expo.out" }, t);
+    const out = (s, t) => tl.fromTo(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power3.in", immediateRender: false }, t);
+    inn("#r-head", 0.2);
+    tl.fromTo("#r-brief", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.5);
+    ["#r-b1", "#r-b2", "#r-b3", "#r-b3b", "#r-b4"].forEach((s, i) => inn(s, 1.0 + i * 0.35));
+    inn("#r-b6", 4.0); inn("#r-b7", 4.4);
+    tl.fromTo("#r-sched", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 6.0);
+    inn("#r-s1", 6.4); inn("#r-s2", 7.0); inn("#r-s3", 7.8); inn("#r-s4", 8.6);
+    out(["#r-brief", "#r-sched"], 12.0);
+    tl.fromTo("#r-log", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 12.4);
+    inn("#r-l1", 12.9); inn("#r-l2", 15.0); inn("#r-l3", 16.2); inn("#r-l4", 17.4); inn("#r-trace", 19.6);
+    out(["#r-head", "#r-log"], 23.7);
+    window.__timelines["results"] = tl;
+  </script>
+</template>

@@ -1,0 +1,7 @@
+node_modules/
+.hyperframes/
+renders/
+snapshots/
+*.log
+# Malgun Gothic은 Windows 시스템 글꼴(재배포 불가) — 저장소에 넣지 않는다. 복원: C:\Windows\Fonts\malgun.ttf, malgunbd.ttf → assets/fonts/
+assets/fonts/*.ttf

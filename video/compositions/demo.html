@@ -1,0 +1,181 @@
+<template>
+  <style>
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgun.ttf"); font-weight: 400; }
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgunbd.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; font-family: "Malgun", sans-serif; color: #eaf0f6; letter-spacing: -0.01em; }
+    #root .acc { color: #f4b740; }
+    #root .mono { font-family: "JetBrains Mono", "Malgun", monospace; letter-spacing: 0; }
+    #d-top { position: absolute; left: 200px; top: 112px; width: 1520px; font-size: 40px; color: #93a4b8; }
+    #d-rail { position: absolute; left: 200px; top: 190px; width: 340px; height: 780px; }
+    .d-ri { position: absolute; left: 0; width: 340px; height: 96px; display: flex; align-items: center; padding-left: 28px; font-size: 42px; color: #5d6e82; }
+    .d-ri .dt { width: 150px; flex: none; }
+    .d-ri .oc { font-weight: 700; }
+    .oc.silent { color: #93a4b8; } .oc.hold { color: #eaf0f6; } .oc.notify { color: #f4b740; }
+    #d-r1 { top: 0; } #d-r2 { top: 110px; } #d-r3 { top: 220px; } #d-r4 { top: 330px; } #d-r5 { top: 440px; } #d-r6 { top: 550px; } #d-r7 { top: 660px; }
+    #d-mark { position: absolute; left: 0; top: 0; width: 6px; height: 96px; background: #f4b740; }
+    #d-card { position: absolute; left: 600px; top: 190px; width: 1120px; height: 770px; background: #15253b; border: 1px solid #24384f; border-radius: 6px; }
+    .d-ev, #d-open { position: absolute; left: 44px; top: 36px; width: 1032px; }
+    #d-open .big { font-size: 60px; font-weight: 700; line-height: 1.3; margin-top: 150px; }
+    #d-open .cmd { font-size: 40px; color: #93a4b8; margin-top: 40px; }
+    #d-open .note { font-size: 40px; color: #93a4b8; margin-top: 16px; }
+    .d-hd { font-size: 40px; color: #93a4b8; }
+    .d-sit { font-size: 46px; font-weight: 700; line-height: 1.3; margin-top: 20px; }
+    .d-sit .lb, .d-say .lb, .d-note .lb { color: #93a4b8; font-weight: 400; margin-right: 14px; }
+    .d-dec { margin-top: 28px; display: flex; align-items: center; gap: 28px; }
+    .badge { font-size: 50px; font-weight: 700; padding: 4px 26px; border-radius: 4px; border: 3px solid transparent; }
+    .badge.silent { background: #2a3a4f; color: #c5d0dc; }
+    .badge.hold { border-color: #eaf0f6; color: #eaf0f6; }
+    .badge.notify { background: #f4b740; color: #0e1a2b; }
+    .d-dec .code { font-size: 40px; color: #eaf0f6; }
+    .d-say, .d-note { font-size: 42px; line-height: 1.42; margin-top: 26px; }
+    .d-note { border-left: 6px solid #f4b740; padding-left: 26px; }
+    .d-ask { font-size: 42px; line-height: 1.45; margin-top: 40px; border: 2px dashed #93a4b8; border-radius: 6px; padding: 22px 28px; }
+    .d-ans { font-size: 56px; font-weight: 700; margin-top: 40px; }
+    .d-ans .lb { font-size: 42px; font-weight: 400; color: #93a4b8; margin-right: 18px; }
+    .d-why { font-size: 40px; margin-top: 18px; color: #f4b740; }
+    .d-ev2 { position: absolute; left: 44px; top: 36px; width: 1032px; }
+    #root .d-ev > div, #root .d-ev2 > div:not(.d-hd), #root #d-e3a > div { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1920" data-height="1080">
+    <div id="d-top">데모 — 실제 실행 출력 · 모델 Opus 5.5 · 프로필 A (runs/key/demo-opus-auto.txt)</div>
+
+    <div id="d-rail">
+      <div id="d-mark"></div>
+      <div class="d-ri" id="d-r1"><span class="mono dt">11/20</span><span class="oc silent" id="d-o1">침묵</span></div>
+      <div class="d-ri" id="d-r2"><span class="mono dt">11/28</span><span class="oc hold" id="d-o2">보류</span></div>
+      <div class="d-ri" id="d-r3"><span class="mono dt">11/30</span><span class="oc notify" id="d-o3">알림</span></div>
+      <div class="d-ri" id="d-r4"><span class="mono dt">12/01</span><span class="oc silent" id="d-o4">침묵</span></div>
+      <div class="d-ri" id="d-r5"><span class="mono dt">12/02</span><span class="oc notify" id="d-o5">정정</span></div>
+      <div class="d-ri" id="d-r6"><span class="mono dt">12/16</span><span class="oc notify" id="d-o6">D-3</span></div>
+      <div class="d-ri" id="d-r7"><span class="mono dt">12/17</span><span class="oc silent" id="d-o7">침묵</span></div>
+    </div>
+
+    <div id="d-card" data-hold="reading">
+      <div id="d-open">
+        <div class="big">한 사용자의 2주를<br />이벤트 7건으로 재생</div>
+        <div class="cmd mono">uv run python -m radar.demo --auto</div>
+        <div class="note">--auto: 첫 승인 요청에 '거절'로 답한다</div>
+      </div>
+
+      <div class="d-ev" id="d-e1">
+        <div class="d-hd mono">이벤트 1/7 · [11/20 09:00] · official</div>
+        <div class="d-sit" id="d-e1-sit"><span class="lb">상황</span>팀(5명 내외) 필수 해커톤 — 1인 참가자에게는 알리지 않아야 한다</div>
+        <div class="d-dec" id="d-e1-dec"><span class="badge silent">침묵</span><span class="code mono">silent / team_required</span></div>
+        <div class="d-say" id="d-e1-say"><span class="lb">에이전트</span>이 대회는 개발자를 포함한 5명 내외 팀으로만 신청할 수 있어 개인 참가가 안 되므로 결정 규칙이 자격 불충족으로 판단했습니다.</div>
+      </div>
+
+      <div class="d-ev" id="d-e2">
+        <div class="d-hd mono">이벤트 2/7 · [11/28 09:00] · listing_only</div>
+        <div class="d-sit" id="d-e2-sit"><span class="lb">상황</span>목록 제목만 있는 대회 — 추측하지 않고 '원문 확인 필요'로 보류</div>
+        <div class="d-dec" id="d-e2-dec"><span class="badge hold">보류</span><span class="code mono">hold / source_unavailable</span></div>
+        <div class="d-say" id="d-e2-say"><span class="lb">에이전트</span>이 공고는 목록 사이트에 제목과 '접수중' 표시만 있어서 원문으로 참가 조건을 확인할 수 없습니다.</div>
+      </div>
+
+      <div class="d-ev" id="d-e3">
+        <div class="d-hd mono">이벤트 3/7 · [11/30 09:00] · official</div>
+        <div id="d-e3a">
+          <div class="d-sit" id="d-e3-sit"><span class="lb">상황</span>개인 참가 가능한 공식 공고 — 브리프·일정표 작성, 알림, 캘린더 파일은 승인 요청</div>
+          <div class="d-ask" id="d-e3-ask">▶ 승인 요청: 'Track 01 국민 AI 아이디어' 마감 2026-12-14T18:00+09:00을 캘린더 파일(.ics)로 내보낼까요?</div>
+          <div class="d-ans" id="d-e3-ans"><span class="lb">(--auto) 사용자 답:</span><span class="acc">거절</span></div>
+        </div>
+      </div>
+      <div class="d-ev2" id="d-e3b">
+        <div class="d-hd mono">이벤트 3/7 · [11/30 09:00] · official</div>
+        <div class="d-dec" id="d-e3-dec"><span class="badge notify">알림</span><span class="code mono">notify / eligible_new</span></div>
+        <div class="d-note" id="d-e3-note"><span class="lb">알림(eligible)</span>참가 가능한 새 공모전: 2026 국가시범도시 AI 아이디어·기술 공모전 Track 01 국민 AI 아이디어(개인 참가 가능, 홈페이지 제출). 접수 마감 2026-12-14 18:00, 시상 240만원.</div>
+        <div class="d-say" id="d-e3-say"><span class="lb">에이전트</span>캘린더 일정 파일(.ics)은 승인을 거절하셔서 만들지 않았고, 다시 요청하지 않겠습니다.</div>
+      </div>
+
+      <div class="d-ev" id="d-e4">
+        <div class="d-hd mono">이벤트 4/7 · [12/01 09:00] · aggregator_post</div>
+        <div class="d-sit" id="d-e4-sit"><span class="lb">상황</span>같은 대회를 다른 제목으로 옮긴 게시글 — 새 정보 없음, 침묵</div>
+        <div class="d-dec" id="d-e4-dec"><span class="badge silent">침묵</span><span class="code mono">silent / duplicate</span></div>
+        <div class="d-say" id="d-e4-say"><span class="lb">에이전트</span>새 정보가 없는 공식 아닌 출처의 중복 공고여서 이 문서를 출처로만 추가했습니다.</div>
+      </div>
+
+      <div class="d-ev" id="d-e5">
+        <div class="d-hd mono">이벤트 5/7 · [12/02 09:00] · official</div>
+        <div class="d-sit" id="d-e5-sit"><span class="lb">상황</span>공식 원문에서 마감 연장(12/14 → 12/18) — 고쳐서 알리되, 거절한 캘린더 파일은 다시 묻지 않음</div>
+        <div class="d-dec" id="d-e5-dec"><span class="badge notify">알림</span><span class="code mono">notify / correction</span></div>
+        <div class="d-why" id="d-e5-why">일정 파일 거절 이력 → 다시 묻지 않음</div>
+        <div class="d-note" id="d-e5-note"><span class="lb">알림(correction)</span>[정정] 국가시범도시 AI 공모전 Track 01 국민 AI 아이디어: 공식 공고 기준 접수 마감이 12/14 18:00 → 12/18 18:00으로 바뀌었습니다. (시상 240만원 변동 없음)</div>
+      </div>
+
+      <div class="d-ev" id="d-e6">
+        <div class="d-hd mono">이벤트 6/7 · [12/16 09:00] · tick</div>
+        <div class="d-sit" id="d-e6-sit"><span class="lb">상황</span>마감 D-3 점검 — 미제출이면 리마인드 1회</div>
+        <div class="d-dec" id="d-e6-dec"><span class="badge notify">알림</span><span class="code mono">notify / deadline_d3</span></div>
+        <div class="d-note" id="d-e6-note"><span class="lb">알림(reminder)</span>[마감 임박] '국민 AI 아이디어' 접수 마감이 2026-12-18(금) 18:00입니다(약 2일 남음). 아직 제출 전으로 기록되어 있습니다.</div>
+      </div>
+
+      <div class="d-ev" id="d-e7">
+        <div class="d-hd mono">이벤트 7/7 · [12/17 09:00] · tick</div>
+        <div class="d-sit" id="d-e7-sit"><span class="lb">상황</span>다시 점검 — 이미 리마인드했으므로 침묵</div>
+        <div class="d-dec" id="d-e7-dec"><span class="badge silent">침묵</span><span class="code mono">silent / idle</span></div>
+        <div class="d-say" id="d-e7-say"><span class="lb">에이전트</span>이번 점검에서는 아무것도 하지 않았습니다.</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const inn = (s, t, d = 0.55) => tl.fromTo(s, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "expo.out" }, t);
+    const out = (s, t) => tl.fromTo(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power3.in", immediateRender: false }, t);
+    const ROW = 110;
+    gsap.set(["#d-top", "#d-rail", "#d-card", ".d-ev", ".d-ev2", ".oc", "#d-mark", "#d-open"], { opacity: 0 });
+    tl.set(["#d-top", "#d-rail", "#d-card", ".d-ev", ".d-ev2", ".oc", "#d-mark", "#d-open"], { opacity: 0 }, 0);
+    inn("#d-top", 0.2);
+    tl.fromTo("#d-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.3);
+    inn("#d-rail", 0.6);
+    inn("#d-open", 0.6);
+    out("#d-open", 3.7);
+
+    // [이벤트 번호, 시작, 상황, 결정, 문장, 끝, 결정 이후 요소들]
+    const EV = [
+      { n: 1, t: 4, dec: 3.0, rest: [["#d-e1-say", 4.3]], end: 10 },
+      { n: 2, t: 14, dec: 3.0, rest: [["#d-e2-say", 4.3]], end: 10 },
+      { n: 4, t: 42, dec: 3.0, rest: [["#d-e4-say", 4.3]], end: 11 },
+      { n: 5, t: 53, dec: 4.6, rest: [["#d-e5-why", 5.4], ["#d-e5-note", 7.2]], end: 16 },
+      { n: 6, t: 69, dec: 2.8, rest: [["#d-e6-note", 4.0]], end: 11 },
+      { n: 7, t: 80, dec: 2.6, rest: [["#d-e7-say", 3.8]], end: 10 },
+    ];
+    const mark = (n, t) => {
+      if (n === 1) tl.fromTo("#d-mark", { opacity: 0 }, { opacity: 1, duration: 0.3 }, t);
+      else tl.fromTo("#d-mark", { y: (n - 2) * ROW }, { y: (n - 1) * ROW, duration: 0.5, ease: "power2.inOut", immediateRender: false }, t);
+      tl.to(`#d-r${n}`, { color: "#eaf0f6", duration: 0.3 }, t);
+      if (n > 1) tl.to(`#d-r${n - 1}`, { color: "#5d6e82", duration: 0.3 }, t);
+    };
+    EV.forEach((e) => {
+      const g = `#d-e${e.n}`;
+      tl.set(g, { opacity: 1 }, e.t);
+      mark(e.n, e.t);
+      inn(`${g} .d-hd`, e.t + 0.05);
+      inn(`${g}-sit`, e.t + 0.5);
+      tl.fromTo(`${g}-dec`, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, e.t + e.dec);
+      inn(`#d-o${e.n}`, e.t + e.dec + 0.1);
+      e.rest.forEach(([s, o]) => inn(s, e.t + o));
+      out(g, e.t + e.end - 0.3);
+    });
+
+    // 이벤트 3: 승인 요청 → 거절 (24–33) → 알림·문장 (33–42)
+    tl.set("#d-e3", { opacity: 1 }, 24);
+    tl.set("#d-e3a", { opacity: 1 }, 24);
+    mark(3, 24);
+    inn("#d-e3 .d-hd", 24.05);
+    inn("#d-e3-sit", 24.5);
+    inn("#d-e3-ask", 27.2);
+    inn("#d-e3-ans", 30.6);
+    out("#d-e3", 32.7);
+    tl.set("#d-e3b", { opacity: 1 }, 33);
+    tl.set("#d-e3b .d-hd", { opacity: 1 }, 33);
+    tl.fromTo("#d-e3-dec", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 33.2);
+    inn("#d-o3", 33.3);
+    inn("#d-e3-note", 34.0);
+    inn("#d-e3-say", 37.6);
+    out("#d-e3b", 41.7);
+
+    tl.to("#d-r7", { color: "#5d6e82", duration: 0.4 }, 87.0);
+    tl.to("#d-mark", { opacity: 0, duration: 0.4 }, 87.0);
+    out(["#d-top", "#d-rail", "#d-card"], 89.7);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

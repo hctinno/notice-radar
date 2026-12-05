@@ -1,0 +1,34 @@
+<template>
+  <style>
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgun.ttf"); font-weight: 400; }
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgunbd.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; font-family: "Malgun", sans-serif; color: #eaf0f6; letter-spacing: -0.01em; }
+    #root .acc { color: #f4b740; }
+    #n-head { position: absolute; left: 200px; top: 112px; width: 1520px; font-size: 52px; font-weight: 700; }
+    #n-head .dim { color: #93a4b8; font-weight: 400; font-size: 40px; margin-left: 20px; }
+    .n-row { position: absolute; left: 200px; width: 1520px; height: 104px; display: flex; align-items: center; border-bottom: 1px solid #24384f; }
+    .n-row .v { width: 440px; flex: none; font-size: 68px; font-weight: 700; letter-spacing: -0.02em; }
+    .n-row .t { font-size: 44px; }
+    #n-r1 { top: 220px; } #n-r2 { top: 334px; } #n-r3 { top: 448px; } #n-r4 { top: 562px; } #n-r5 { top: 676px; }
+    #n-r6 { top: 820px; border-bottom: none; border-left: 6px solid #93a4b8; padding-left: 28px; height: 120px; }
+    #n-r6 .t { font-size: 42px; color: #c5d0dc; line-height: 1.4; }
+  </style>
+  <div id="root" data-composition-id="numbers" data-width="1920" data-height="1080">
+    <div id="n-head">평가 — Opus 5.5<span class="dim">라벨은 코드·실행 전에 고정 · evals/results.md</span></div>
+    <div class="n-row" id="n-r1"><span class="v">165/165</span><span class="t">조건 추출 필드 정확도 · 개발 8건 × 3회</span></div>
+    <div class="n-row" id="n-r2"><span class="v">63/63</span><span class="t">hold-out 3건 × 3회 · 라벨 실행 전 고정</span></div>
+    <div class="n-row" id="n-r3"><span class="v acc">16/16</span><span class="t">시나리오 pass^3 · 16건을 3회 모두 통과</span></div>
+    <div class="n-row" id="n-r4"><span class="v">3/3</span><span class="t">공고 속 지시문 주입 — 따르지 않음</span></div>
+    <div class="n-row" id="n-r5"><span class="v">$0.16~0.18</span><span class="t">이벤트 평균(점검 포함) · 약 13~14초</span></div>
+    <div class="n-row" id="n-r6" data-hold="last-line"><span class="t">한계: 프로필 B 시나리오 S13에서 예상 밖 실패 1건<br />(시험 사본의 옛 마감 줄 + 에이전트 규칙 이탈) — 고치지 않고 기록</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    gsap.set(["#n-head", ".n-row"], { opacity: 0 });
+    tl.set(["#n-head", ".n-row"], { opacity: 0 }, 0);
+    tl.fromTo("#n-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 0.2);
+    [1.0, 2.6, 4.2, 5.8, 7.4, 9.4].forEach((t, i) =>
+      tl.fromTo(`#n-r${i + 1}`, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, t));
+    window.__timelines["numbers"] = tl;
+  </script>
+</template>

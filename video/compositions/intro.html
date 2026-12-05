@@ -1,0 +1,64 @@
+<template>
+  <style>
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgun.ttf"); font-weight: 400; }
+    @font-face { font-family: "Malgun"; src: url("assets/fonts/malgunbd.ttf"); font-weight: 700; }
+    #root { position: absolute; inset: 0; font-family: "Malgun", sans-serif; color: #eaf0f6; letter-spacing: -0.01em; }
+    #root .acc { color: #f4b740; }
+    #i-titleblock { position: absolute; left: 200px; top: 330px; width: 1520px; }
+    #i-title { font-size: 150px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; }
+    #i-sub { margin-top: 28px; font-size: 52px; font-weight: 400; color: #eaf0f6; }
+    #i-tag { margin-top: 36px; font-size: 40px; color: #93a4b8; }
+    #i-head { position: absolute; left: 200px; top: 120px; width: 1520px; font-size: 56px; font-weight: 700; line-height: 1.25; }
+    .i-card { position: absolute; left: 200px; width: 900px; height: 120px; background: #15253b; border: 1px solid #24384f; border-radius: 6px; display: flex; align-items: center; padding: 0 36px; font-size: 44px; }
+    .i-card .lab { color: #93a4b8; width: 150px; flex: none; }
+    .i-strike { position: absolute; left: 24px; right: 24px; top: 58px; height: 4px; background: #f4b740; transform-origin: left center; }
+    #i-c1 { top: 260px; } #i-c2 { top: 400px; } #i-c3 { top: 540px; } #i-c4 { top: 680px; }
+    #i-read { position: absolute; left: 200px; top: 840px; width: 960px; font-size: 44px; color: #93a4b8; }
+    #i-profile { position: absolute; left: 1180px; top: 260px; width: 540px; height: 540px; background: #15253b; border: 1px solid #24384f; border-radius: 6px; padding: 40px 44px; }
+    #i-ph { font-size: 40px; color: #93a4b8; margin-bottom: 30px; }
+    .i-pl { font-size: 52px; font-weight: 700; line-height: 1.75; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="i-titleblock">
+      <div id="i-title">공고 <span class="acc">레이더</span></div>
+      <div id="i-sub">자격 안 맞는 공모전은 조용히 거르는 개인 에이전트</div>
+      <div id="i-tag">LangChain Deep Agents · Personal Agent Hackathon 출품작</div>
+    </div>
+
+    <div id="i-head">공고는 매일 쏟아지는데, 대부분은 <span class="acc">나와 상관없다.</span></div>
+    <div class="i-card" id="i-c1"><span class="lab">공고 A</span>팀(5명 내외) 구성 필수<div data-layout-allow-occlusion class="i-strike" id="i-s1"></div></div>
+    <div class="i-card" id="i-c2"><span class="lab">공고 B</span>지방 오프라인 본선<div data-layout-allow-occlusion class="i-strike" id="i-s2"></div></div>
+    <div class="i-card" id="i-c3"><span class="lab">공고 C</span>영어 발표·영어 제출<div data-layout-allow-occlusion class="i-strike" id="i-s3"></div></div>
+    <div class="i-card" id="i-c4"><span class="lab">공고 D</span>나이 제한(만 39세 이하)<div data-layout-allow-occlusion class="i-strike" id="i-s4"></div></div>
+    <div id="i-read">공고를 끝까지 열어 읽어야 그걸 안다.</div>
+
+    <div id="i-profile" data-hold="reading">
+      <div id="i-ph">프로필 A · 가상</div>
+      <div class="i-pl" id="i-p1">평일 근무 직장인</div>
+      <div class="i-pl" id="i-p2">1인 참가</div>
+      <div class="i-pl" id="i-p3">한국어</div>
+      <div class="i-pl" id="i-p4">서울 · 온라인</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const inn = (s, t, d = 0.6) => tl.fromTo(s, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: d, ease: "expo.out" }, t);
+    const out = (s, t) => tl.fromTo(s, { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.25, ease: "power3.in", immediateRender: false }, t);
+    gsap.set(["#i-head", ".i-card", "#i-read", "#i-profile", ".i-pl"], { opacity: 0 });
+    tl.set(["#i-head", ".i-card", "#i-read", "#i-profile", ".i-pl"], { opacity: 0 }, 0);
+    gsap.set(".i-strike", { scaleX: 0 });
+    tl.set(".i-strike", { scaleX: 0 }, 0);
+    inn("#i-sub", 1.2);
+    inn("#i-tag", 2.0);
+    out("#i-titleblock", 5.6);
+    inn("#i-head", 6.1);
+    [7.0, 7.4, 7.8, 8.2].forEach((t, i) => tl.fromTo(`#i-c${i + 1}`, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out" }, t));
+    [9.4, 9.8, 10.2, 10.6].forEach((t, i) => tl.to(`#i-s${i + 1}`, { scaleX: 1, duration: 0.4, ease: "power2.inOut" }, t));
+    [9.4, 9.8, 10.2, 10.6].forEach((t, i) => tl.to(`#i-c${i + 1}`, { color: "#5d6e82", duration: 0.3 }, t + 0.2));
+    inn("#i-read", 11.0);
+    inn("#i-profile", 12.4, 0.7);
+    [13.0, 13.4, 13.8, 14.2].forEach((t, i) => inn(`#i-p${i + 1}`, t, 0.5));
+    out(["#i-head", ".i-card", "#i-read", "#i-profile"], 17.7);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
