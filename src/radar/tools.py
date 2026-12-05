@@ -15,7 +15,7 @@ from langchain_core.tools import tool
 from langgraph.types import interrupt
 
 from radar.extract import extract, notice_body
-from radar.rules import FIELDS, decide, parse_deadline
+from radar.rules import FIELDS, Decision, decide, parse_deadline
 from radar.workspace import Workspace
 
 HIDDEN_META = {"variant_of", "variant"}
@@ -55,6 +55,7 @@ class RunLog:
     notifications: list = field(default_factory=list)
     approvals: list = field(default_factory=list)
     blocked: list = field(default_factory=list)
+    extract_failed: str | None = None
 
 
 def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model: str | None, log: RunLog):
@@ -104,8 +105,14 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
         used("extract_conditions")
         if not event.get("notice"):
             return "문서 없음"
+        if log.extract_failed:
+            return f"추출 실패: {log.extract_failed} — decide_action을 호출하면 보류로 기록된다"
         if log.extracted is None:
-            got, usage = extract(event["notice"], model, today=now.date().isoformat())
+            try:
+                got, usage = extract(event["notice"], model, today=now.date().isoformat())
+            except Exception as e:  # 추출이 깨지면 추측하지 않고 보류
+                log.extract_failed = f"{type(e).__name__}: {str(e)[:120]}"
+                return f"추출 실패: {log.extract_failed} — decide_action을 호출하면 보류로 기록된다"
             log.extracted = got.model_dump()
             log.extracted["_usage"] = usage
         return json.dumps({k: v for k, v in log.extracted.items() if k != "_usage"}, ensure_ascii=False)
@@ -136,6 +143,11 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
             return f"{contest_id}는 본 대회 목록에 없다. 처음 보는 대회면 contest_id를 null로."
         cid = contest_id or (notice_body(event["notice"])[0].get("id") if event.get("notice") else None)
         record = seen.get(contest_id) if contest_id else None
+        if log.extract_failed and event.get("notice"):
+            d = Decision("hold", "extraction_failed", check_needed=True, reasons=[f"조건 추출 실패 → 원문 확인 필요 ({log.extract_failed})"])
+            ctx["allowed"][cid] = {"ics": False, "decision": d}
+            log.decisions.append({"contest_id": cid, **d.as_dict()})
+            return json.dumps({"contest_id": cid, **d.as_dict(), "next_actions": ["없음 — 보류로 끝낸다"]}, ensure_ascii=False)
         if record is None and event.get("notice") and log.extracted is None and event.get("tier") != "listing_only":
             return "처음 보는 대회는 먼저 extract_conditions를 호출하라"
         ch = []
