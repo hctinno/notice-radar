@@ -1,0 +1,4 @@
+추출 8건(필드 56, ambiguous 1), 시나리오 16건, 오류 0
+시나리오 기반 공고별 건수: aif9326-langchain 1, aladdinx 1, flip48-chungju 1, kalis-ai-idea 3, kps-ai-idea 5, seoul-night-hackathon 1, smartcity-track01 4
+기본값 기준선(all_default): 필드 37/55 = 67.3%, 프로필 A 결론 5/8
+고정 해시 대상 18개 파일, SHA-256(LF 정규화): e85ba8c6ed79a25263fb3debb93429e309077bc457c98fcafe80b68dc50c1ba8

@@ -2,7 +2,7 @@
 id: smartcity-track01
 title: 2026 국가시범도시 AI 아이디어·기술 공모전 Track 01 국민 AI 아이디어
 source_url: https://smartcity-ai.kr
-source_type: official
+source_tier: official
 checked: 2026-12-05
 ---
 Track 01 국민 AI 아이디어 아이디어 제안서 · 국민 누구나 (개인) · 240만원

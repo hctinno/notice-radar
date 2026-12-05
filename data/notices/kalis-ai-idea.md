@@ -2,12 +2,8 @@
 id: kalis-ai-idea
 title: 국토안전관리원 AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전
 source_url: https://bigtori.kalis.or.kr/contest/ai-idea-contest
-source_type: official
+source_tier: official
 checked: 2026-12-05
-aggregator_conflicts:
-  - field: start_date
-    aggregator: 링커리어 367085 '2026.11.25 ~ 2026.12.10'
-    official: '(공모 접수) 2026.11.23. ~ 2026.12.10.(목)'
 ---
 (공모 접수) 2026.11.23. ~ 2026.12.10.(목) (18일 간)
 

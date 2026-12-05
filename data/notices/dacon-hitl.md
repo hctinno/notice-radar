@@ -2,12 +2,8 @@
 id: dacon-hitl
 title: 데이콘 월간 해커톤 HUMAN IN THE LOOP
 source_url: https://teaser.daker.ai/dacon-human-in-the-loop
-source_type: official
+source_tier: official
 checked: 2026-12-05
-aggregator_conflicts:
-  - field: prize
-    aggregator: 콘테스트코리아 202612020036 '우수상(팀) - 10만원'
-    official: '3등 10만원 상장 · 1명'
 ---
 접수 마감 1월 4일 (월) 10:00
 
@@ -20,3 +16,7 @@ aggregator_conflicts:
 참가 접수 12월 2일 (수) 10:00 – 1월 4일 (월) 10:00
 
 오프라인 발표 대상자 안내 1월 29일 (금) 10:00 – 17:00 발표 평가 및 최종 심사 오프라인
+
+1차 기획서 제출 1월 6일 (수) 10:00 – 1월 12일 (화) 10:00 2차 UX/UI 설계·제출 1월 14일 (목) 10:00 – 1월 20일 (수) 10:00 3차 프로토타입 구현·제출 1월 20일 (수) 10:00 – 1월 23일 (토) 10:00 발표 자료 제출 1월 25일 (월) 10:00
+
+개발 경력이 없어도 참가할 수 있나요? 네. 개발 경력이나 특정 기술보다 기획 의도와 구현 결과를 본인이 이해하고 설명할 수 있는지를 봅니다.
