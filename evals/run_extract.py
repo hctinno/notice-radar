@@ -6,6 +6,7 @@
 - 케이스 통과 = 프로필 A 결론 일치 + ambiguous 아닌 필드 전부 일치
 """
 import json
+import os
 import sys
 import time
 from datetime import datetime
@@ -18,6 +19,9 @@ from radar.extract import extract
 from radar.rules import FIELDS, conclude, parse_deadline
 
 D = yaml.safe_load((ROOT / "evals/cases.yaml").read_text(encoding="utf-8"))
+_alt = os.getenv("RADAR_EXTRACT_CASES")  # hold-out: RADAR_EXTRACT_CASES=evals/holdout.yaml
+if _alt:
+    D["extraction"] = yaml.safe_load((ROOT / _alt).read_text(encoding="utf-8"))["extraction"]
 
 
 def same(field, got, want):
@@ -66,7 +70,8 @@ def main():
                "baseline_all_default": D["baseline_scores"]["all_default"],
                "tokens": {"input": tin, "output": tout}, "seconds": round(time.time() - t0)}
     print(json.dumps(summary, ensure_ascii=False, indent=1, default=str))
-    out = ROOT / "runs" / f"extract-{model.split(':')[-1]}-{datetime.now():%Y%m%d-%H%M}.json"
+    tag = "holdout-" if _alt else ""
+    out = ROOT / "runs" / f"extract-{tag}{model.split(':')[-1]}-{datetime.now():%Y%m%d-%H%M}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
 
