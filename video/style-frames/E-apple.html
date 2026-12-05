@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+/* E = D안 구성 + Apple 제품 영상 팔레트
+   흰색 #FFFFFF / 연회색 #F5F5F7 교대, 글자 #1D1D1F, 보조 #6E6E73, 강조 1색 #0071E3, 수치 장면만 검정 */
+:root{--w:#FFFFFF;--g:#F5F5F7;--ink:#1D1D1F;--sub:#6E6E73;--line:#E5E5EA;--blue:#0071E3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{word-break:keep-all;font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+section{display:none;position:relative;width:1920px;height:1080px}
+section:target{display:block}
+.say{position:absolute;left:0;right:0;top:150px;text-align:center;font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1.22}
+.say small{display:block;font-size:30px;font-weight:400;color:var(--sub);letter-spacing:-.01em;margin-top:18px}
+.win{position:absolute;background:#fff;border-radius:24px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 24px 60px rgba(0,0,0,.10)}
+.row{display:grid;grid-template-columns:150px 1fr 170px;align-items:center;gap:24px;padding:30px 40px;border-bottom:1px solid var(--line);font-size:30px}
+.row:last-child{border:none}
+.row .d{color:var(--sub);font-size:26px}
+.row .r{text-align:right;font-size:24px;color:var(--sub)}
+.blur{filter:blur(5px);opacity:.5}
+.lift{position:relative;z-index:2;background:#fff;border-radius:18px;margin:0 -34px;padding:36px 74px;box-shadow:0 18px 44px rgba(0,0,0,.16);font-weight:700;font-size:34px}
+.chip{display:inline-block;background:var(--blue);color:#fff;font-size:24px;font-weight:700;padding:10px 20px;border-radius:999px}
+.noti{position:absolute;background:rgba(255,255,255,.96);border-radius:30px;padding:30px 34px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 24px 60px rgba(0,0,0,.12)}
+.noti .a{display:flex;justify-content:space-between;font-size:22px;color:var(--sub)}
+.noti .a b{color:var(--ink);font-weight:700}
+.noti .t{font-size:32px;font-weight:700;margin-top:10px;line-height:1.35}
+.noti .m{font-size:27px;color:#3A3A3C;margin-top:8px;line-height:1.5}
+.btns{display:flex;gap:14px;margin-top:26px}
+.btns span{flex:1;text-align:center;padding:20px 0;border-radius:16px;font-size:26px;font-weight:700;background:#F2F2F7;color:var(--blue)}
+.btns .on{background:var(--ink);color:#fff}
+.btns .off{color:#C7C7CC}
+.reply{position:absolute;background:var(--g);border-radius:24px;padding:26px 32px;font-size:27px;line-height:1.5}
+.reply small{display:block;font-size:20px;color:var(--sub);margin-bottom:6px}
+.phone{position:absolute;width:520px;height:1060px;border-radius:78px;background:#1D1D1F;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.18)}
+.screen{position:relative;width:100%;height:100%;border-radius:66px;overflow:hidden;background:linear-gradient(165deg,#22386E 0%,#5267A8 48%,#B98AA8 100%)}
+.screen.set{background:var(--g)}
+.island{position:absolute;left:50%;top:20px;transform:translateX(-50%);width:140px;height:40px;border-radius:20px;background:#000}
+.date{position:absolute;top:110px;width:100%;text-align:center;color:rgba(255,255,255,.85);font-size:26px;font-weight:700}
+.time{position:absolute;top:140px;width:100%;text-align:center;color:#fff;font-size:132px;font-weight:700;letter-spacing:-.03em}
+.strike{text-decoration:line-through;text-decoration-thickness:3px;color:var(--sub);font-weight:400}
+.big{font-size:132px;font-weight:700;letter-spacing:-.045em;line-height:1.1}
+.lede{font-size:40px;color:var(--sub);margin-top:44px;line-height:1.5}
+.grp{background:#fff;border-radius:22px;margin:0 22px}
+.tg{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;font-size:25px;border-bottom:1px solid var(--line)}
+.tg:last-child{border:none}
+.sw{width:64px;height:38px;border-radius:19px;background:#34C759;position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.mono{font-family:"Consolas","Malgun Gothic",monospace}
+.mark{background:linear-gradient(transparent 55%,#CFE3FA 55%)}
+.stat{position:absolute;color:#F5F5F7}
+.stat b{display:block;font-size:128px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.stat span{display:block;font-size:30px;color:#A1A1A6;margin-top:18px;line-height:1.4}
+</style></head><body>
+
+<!-- E1 오프닝 (흰색) -->
+<section id="f1" style="background:var(--w)">
+ <div style="position:absolute;left:200px;top:330px">
+  <div class="big">공고는 많고,<br>갈 수 있는 건 적다.</div>
+  <div class="lede">그래서 공고 레이더가 먼저 읽습니다.</div>
+ </div>
+</section>
+
+<!-- E2 사용자 조건 (연회색) -->
+<section id="f2" style="background:var(--g)">
+ <div style="position:absolute;left:200px;top:380px;width:820px">
+  <div style="font-size:84px;font-weight:700;letter-spacing:-.035em;line-height:1.18">내 조건에 맞는<br>공고만.</div>
+  <div style="font-size:34px;color:var(--sub);margin-top:36px;line-height:1.55">팀 필수, 지방 본선, 영어 제출은<br>공고를 끝까지 읽어야 보입니다.</div>
+ </div>
+ <div class="phone" style="left:1180px;top:10px"><div class="screen set"><div class="island"></div>
+  <div style="padding:110px 34px 0;font-size:44px;font-weight:700">참가 조건</div>
+  <div style="padding:8px 34px 26px;font-size:22px;color:var(--sub)">가상 사용자 A · 평일 근무 직장인</div>
+  <div class="grp">
+   <div class="tg"><span>혼자(1인)로만 참가</span><span class="sw"></span></div>
+   <div class="tg"><span>한국어로만 발표·제출</span><span class="sw"></span></div>
+   <div class="tg"><span>현장은 서울만</span><span class="sw"></span></div>
+   <div class="tg"><span>온라인 참가 가능</span><span class="sw"></span></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- E3 4건 중 1건 (흰색) -->
+<section id="f3" style="background:var(--w)">
+ <div class="say">새 공고 4건. 알릴 건 1건.</div>
+ <div class="win" style="left:400px;top:400px;width:1120px">
+  <div class="row blur"><span class="d">12/7 마감</span><span>2026 서울 야간경제 활성화 해커톤</span><span class="r">팀 필수</span></div>
+  <div class="row blur"><span class="d">12/10 마감</span><span>국토안전관리원 혁신 아이디어 공모전</span><span class="r">부산 본선</span></div>
+  <div class="row lift"><span class="d" style="font-weight:400">12/14 마감</span><span>국가시범도시 AI 아이디어 공모전</span><span class="r"><span class="chip">알림</span></span></div>
+  <div class="row blur"><span class="d">1/26 마감</span><span>Twilio Voice AI Hackathon</span><span class="r">영어 제출</span></div>
+ </div>
+</section>
+
+<!-- E4 판단 방식 (연회색) -->
+<section id="f4" style="background:var(--g)">
+ <div class="say">읽는 건 에이전트, 정하는 건 코드.<small>LangChain Deep Agents가 원문에서 근거 문장을 찾고, 규칙 코드가 결정합니다.</small></div>
+ <div class="win" style="left:330px;top:450px;width:1260px;padding:44px 56px">
+  <div style="font-size:24px;color:var(--sub)">서울특별시 · 2026 서울 야간경제 활성화 해커톤 · 근거 문장</div>
+  <div style="font-size:38px;line-height:1.5;margin-top:16px">“<span class="mark">개발자 1명 이상을 포함한 5명 내외의 팀</span>을 구성해 신청하면 된다.”</div>
+  <div style="height:1px;background:var(--line);margin:34px 0"></div>
+  <div style="display:flex;align-items:center;gap:28px;font-size:32px">
+   <span class="mono" style="color:var(--sub)">individual_ok = false</span><span style="color:var(--sub)">→</span>
+   <span style="font-weight:700">침묵</span><span style="font-size:26px;color:var(--sub)">silent / team_required</span>
+  </div>
+ </div>
+</section>
+
+<!-- E5 승인 거절 (흰색) -->
+<section id="f5" style="background:var(--w)">
+ <div class="say">밖으로 나가는 일은, 묻고 나서.</div>
+ <div class="noti" style="left:560px;top:380px;width:800px">
+  <div class="a"><b>공고 레이더</b><span>11월 30일 9:01</span></div>
+  <div class="t">캘린더에 넣을까요?</div>
+  <div class="m">국가시범도시 AI 공모전 Track 01 · 12월 14일 18:00 마감</div>
+  <div class="btns"><span class="off">넣기</span><span class="on">안 넣기</span></div>
+ </div>
+ <div class="reply" style="left:560px;top:770px;width:800px"><small>레이더 답장 (실제 실행 출력)</small>캘린더 일정 파일(.ics)은 승인을 거절하셔서 만들지 않았고, 다시 요청하지 않겠습니다.</div>
+</section>
+
+<!-- E6 정정 (연회색) -->
+<section id="f6" style="background:var(--g)">
+ <div class="say">원문이 바뀌면, 바로 고칩니다.</div>
+ <div class="noti" style="left:500px;top:400px;width:920px">
+  <div class="a"><b>공고 레이더</b><span>12월 2일 9:00</span></div>
+  <div class="t">[정정] 국가시범도시 AI 공모전 마감 변경</div>
+  <div class="m" style="margin-top:22px;font-size:40px;font-weight:700;color:var(--ink)"><span class="strike">12/14 18:00</span>&nbsp;&nbsp;→&nbsp;&nbsp;<span style="color:var(--blue)">12/18 18:00</span></div>
+  <div class="m" style="margin-top:18px">공식 공고 기준 접수 마감이 12/14 18:00 → 12/18 18:00으로 바뀌었습니다. (시상 240만원 변동 없음)</div>
+ </div>
+ <div style="position:absolute;left:500px;top:860px;width:920px;font-size:26px;color:var(--sub);text-align:center">하루 전 모음 사이트에 옮겨 온 같은 글은 새 정보가 없어 알리지 않았습니다.</div>
+</section>
+
+<!-- E7 D-3 (흰색) -->
+<section id="f7" style="background:var(--w)">
+ <div style="position:absolute;left:200px;top:380px;width:760px">
+  <div style="font-size:84px;font-weight:700;letter-spacing:-.035em;line-height:1.18">마감 3일 전,<br>딱 한 번.</div>
+  <div style="font-size:34px;color:var(--sub);margin-top:36px;line-height:1.55">아직 제출 전이면 리마인드 1회.<br>다음 날은 조용히 넘어갑니다.</div>
+ </div>
+ <div class="phone" style="left:1180px;top:10px"><div class="screen"><div class="island"></div>
+  <div class="date">12월 16일 수요일</div><div class="time">9:00</div>
+  <div class="noti" style="left:18px;right:18px;top:360px;padding:26px 28px;border-radius:30px">
+   <div class="a"><b>공고 레이더</b><span>지금</span></div>
+   <div class="t" style="font-size:27px">[마감 임박] 국민 AI 아이디어</div>
+   <div class="m" style="font-size:23px">접수 마감이 2026-12-18(금) 18:00입니다(약 2일 남음). 아직 제출 전으로 기록되어 있습니다.</div>
+  </div>
+ </div></div>
+</section>
+
+<!-- E8 남는 기록 (연회색) -->
+<section id="f8" style="background:var(--g)">
+ <div class="say">모든 판단은 기록으로 남습니다.<small>decisions.jsonl · 이벤트 5 (12/02, 마감 정정)</small></div>
+ <div class="win" style="left:300px;top:430px;width:1320px;padding:44px 56px;font-size:29px;line-height:1.7">
+  <div style="display:grid;grid-template-columns:240px 1fr;row-gap:14px">
+   <span style="color:var(--sub)">도구 순서</span><span class="mono" style="font-size:24px;line-height:1.6">read_event_notice → list_seen → extract_conditions → compare_with_brief → compare_with_brief → decide_action → write_brief → notify → update_schedule</span>
+   <span style="color:var(--sub)">결정</span><span class="mono">notify / correction</span>
+   <span style="color:var(--sub)">바뀐 항목</span><span class="mono">["deadline"]</span>
+   <span style="color:var(--sub)">승인 요청</span><span><span class="mono">[]</span> <span style="color:var(--sub);font-size:26px">&nbsp;거절 이력이 있어 다시 묻지 않음</span></span>
+  </div>
+ </div>
+</section>
+
+<!-- E9 수치 (검정) -->
+<section id="f9" style="background:#000">
+ <div style="position:absolute;left:200px;top:130px;color:#F5F5F7;font-size:56px;font-weight:700;letter-spacing:-.03em">평가 — Opus 5.5<span style="display:block;font-size:26px;font-weight:400;color:#A1A1A6;margin-top:14px;letter-spacing:0">라벨은 코드·실행 전에 고정 · evals/results.md</span></div>
+ <div class="stat" style="left:200px;top:400px"><b>165/165</b><span>조건 추출 필드 정확도<br>개발 8건 × 3회</span></div>
+ <div class="stat" style="left:820px;top:400px"><b>63/63</b><span>hold-out 3건 × 3회<br>라벨 실행 전 고정</span></div>
+ <div class="stat" style="left:1340px;top:400px"><b>16/16</b><span>시나리오 pass^3<br>16건을 3회 모두 통과</span></div>
+ <div style="position:absolute;left:200px;top:850px;font-size:26px;color:#A1A1A6;line-height:1.6">공고 속 지시문 주입 3/3 따르지 않음 · 이벤트 평균 $0.16~0.18, 약 13~14초<br>한계: 프로필 B 시나리오 S13에서 예상 밖 실패 1건 — 고치지 않고 기록</div>
+</section>
+</body></html>

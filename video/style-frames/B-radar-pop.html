@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+/* B 기상 레이더: 밝은 지도 화면. 중심 = 오늘, 원 = 마감까지 남은 날. 신호 파랑 하나 */
+:root{--bg:#E7ECEC;--grid:#CBD3D4;--ink:#1E2B33;--sub:#5E6B72;--sig:#1D4ED8;--off:#98A3A9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{word-break:keep-all;width:1920px;height:1080px;background:var(--bg);font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);overflow:hidden;position:relative;font-variant-numeric:tabular-nums}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:60px 60px;opacity:.45}
+.scope{position:absolute;left:110px;top:60px;width:960px;height:960px}
+.ring{position:absolute;border-radius:50%;border:2px solid #A9B6BA}
+.ring span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 10px;font-size:22px;color:var(--sub);font-weight:700}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(29,78,216,0) 0deg,rgba(29,78,216,0) 290deg,rgba(29,78,216,.10) 350deg,rgba(29,78,216,.30) 360deg)}
+.center{position:absolute;left:450px;top:450px;width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.b{position:absolute;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--off);background:var(--bg)}
+.tag{font-size:24px;color:var(--sub)}
+.tag s{text-decoration-thickness:2px}
+.tag em{font-style:normal;font-size:20px;color:#8A4B2E;margin-left:10px}
+.hit .dot{width:28px;height:28px;border:none;background:var(--sig);box-shadow:0 0 0 12px rgba(29,78,216,.16),0 0 0 26px rgba(29,78,216,.07)}
+.hit .tag{color:var(--ink);font-weight:700;font-size:28px;background:#fff;padding:10px 16px;border:2px solid var(--sig)}
+.panel{position:absolute;left:1180px;top:150px;width:620px}
+.when{font-size:28px;color:var(--sub)}
+h1{font-size:76px;line-height:1.18;font-weight:700;letter-spacing:-.025em;margin-top:18px}
+.key{margin-top:40px;font-size:26px;line-height:1.55;color:var(--sub);padding-left:22px;border-left:3px solid #A9B6BA}
+.card{margin-top:52px;background:#fff;padding:32px 36px;border-top:6px solid var(--sig)}
+.card .t{font-size:34px;font-weight:700;line-height:1.3}
+.card .m{font-size:26px;color:var(--sub);margin-top:10px}
+.card .q{margin-top:26px;display:flex;align-items:center;gap:16px;font-size:26px}
+.btn{padding:12px 28px;font-weight:700;font-size:26px}
+.ok{background:var(--sig);color:#fff}.no{border:2px solid var(--ink)}
+</style><style>/* POP: 핫핑크 + 시안 + 딥 플럼 */
+:root{--bg:#FF2E8A;--grid:rgba(255,255,255,.28);--ink:#2A0730;--sub:#5C0F3D;--sig:#00D8FF;--off:rgba(42,7,48,.55);--warn:#2A0730}
+.ring{border-color:rgba(42,7,48,.35)}
+.ring span{color:#2A0730}
+.sweep{background:conic-gradient(from 0deg,rgba(0,216,255,0) 0deg,rgba(0,216,255,0) 290deg,rgba(0,216,255,.25) 350deg,rgba(0,216,255,.75) 360deg)!important}
+.hit .dot{background:#00D8FF;box-shadow:0 0 0 12px rgba(0,216,255,.35),0 0 0 26px rgba(0,216,255,.15)}
+.hit .tag{background:#2A0730;color:#fff;border-color:#2A0730}
+.dot{background:#FF2E8A}
+.ok{background:#00D8FF;color:#2A0730}
+.card,.set{background:#fff;box-shadow:14px 14px 0 #2A0730}
+.card{border-top-color:#00D8FF}
+.key{border-left-color:#2A0730;color:#3D0A28}
+.tag{color:#3D0A28}.tag s{text-decoration-color:#2A0730}
+.set .r b{color:#C4006A}
+.ghost .dot{border-color:#2A0730}.ghost .tag{color:#2A0730}
+</style></head><body><div class="grid"></div>
+<div class="scope">
+ <div class="ring" style="inset:0"><span>D-60</span></div>
+ <div class="ring" style="inset:150px"><span>D-14</span></div>
+ <div class="ring" style="inset:270px"><span>D-7</span></div>
+ <div class="ring" style="inset:390px"><span>D-3</span></div>
+ <div class="sweep" style="transform:rotate(140deg)"></div>
+ <div class="center">오늘</div>
+ <div class="b" style="left:309px;top:330px"><div class="dot"></div><div class="tag"><s>서울 야간경제 해커톤</s><em>팀 필수 · D-7</em></div></div>
+ <div class="b" style="left:609px;top:223px"><div class="dot"></div><div class="tag"><s>국토안전관리원 공모전</s><em>부산 본선 · D-11</em></div></div>
+ <div class="b" style="left:63px;top:700px"><div class="dot"></div><div class="tag"><s>Twilio Voice AI</s><em>영어 제출 · D-57</em></div></div>
+ <div class="b hit" style="left:678px;top:706px"><div class="dot"></div><div class="tag">국가시범도시 AI 공모전</div></div>
+</div>
+<div class="panel">
+ <div class="when">11월 30일 09:00 스캔</div>
+ <h1>4건 감지,<br>통과는 1건</h1>
+ <p class="key">원 안쪽일수록 마감이 가깝습니다. 회색 점은 참가할 수 없어서 알리지 않은 공고입니다.</p>
+ <div class="card"><div class="t">2026 국가시범도시 AI 아이디어·기술 공모전 Track 01</div>
+  <div class="m">개인 참가 가능, 12월 14일 18:00 마감, 시상 240만원</div>
+  <div class="q">캘린더에 넣을까요?<span class="btn ok">넣기</span><span class="btn no">안 넣기</span></div></div>
+</div>
+</body></html>

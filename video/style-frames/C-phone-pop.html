@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+/* C 폰 화면: 사용자가 받는 것은 알림 1개. 옆에는 레이더가 대신 읽은 기록(시각순 로그) */
+:root{--bg:#EDEBE6;--ink:#17191E;--sub:#666B74;--line:#D6D3CC;--blue:#0B63F6;--warm:#B4532A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{word-break:keep-all;width:1920px;height:1080px;background:var(--bg);font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);overflow:hidden;position:relative;font-variant-numeric:tabular-nums}
+.phone{position:absolute;left:200px;top:60px;width:500px;height:980px;background:#0E0F12;border-radius:72px;padding:16px;box-shadow:0 2px 0 #fff inset,0 30px 60px rgba(23,25,30,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:58px;overflow:hidden;background:#2B3A35}
+.wall{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 10%,#56736A 0,#2B3A35 55%,#1C2623 100%)}
+.island{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:130px;height:38px;border-radius:20px;background:#000}
+.date{position:absolute;top:96px;width:100%;text-align:center;color:rgba(255,255,255,.8);font-size:24px}
+.time{position:absolute;top:122px;width:100%;text-align:center;color:#fff;font-size:120px;font-weight:700;letter-spacing:-.03em}
+.n{position:absolute;left:16px;right:16px;background:rgba(245,245,242,.94);border-radius:28px;padding:20px 22px}
+.n .a{display:flex;justify-content:space-between;font-size:18px;color:var(--sub)}
+.n .t{font-size:23px;font-weight:700;margin-top:6px;line-height:1.35}
+.n .m{font-size:20px;color:#3c4048;margin-top:4px;line-height:1.4}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts span{flex:1;text-align:center;padding:14px 0;border-radius:16px;font-size:21px;font-weight:700;background:#E4E2DD}
+.acts .ok{background:var(--blue);color:#fff}
+.quiet{position:absolute;left:16px;right:16px;top:640px;text-align:center;color:rgba(255,255,255,.72);font-size:19px}
+.log{position:absolute;left:840px;top:120px;width:920px}
+.when{font-size:28px;color:var(--sub)}
+h1{font-size:78px;line-height:1.18;font-weight:700;letter-spacing:-.03em;margin-top:16px}
+ol{list-style:none;margin-top:48px;border-top:2px solid var(--ink)}
+li{display:grid;grid-template-columns:160px 1fr 160px;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:28px}
+li .tm{color:var(--sub);font-size:24px}
+li .nm{color:#8A8E95}
+li .rs{text-align:right;font-size:24px;color:var(--warm)}
+li.hit .nm{color:var(--ink);font-weight:700}
+li.hit .rs{color:var(--blue);font-weight:700}
+.foot{margin-top:26px;font-size:24px;color:var(--sub)}
+</style><style>/* POP: 비비드 오렌지 + 일렉트릭 블루 폰 */
+:root{--bg:#FF5A1F;--ink:#120A06;--line:rgba(18,10,6,.22);--blue:#1238FF;--warm:#120A06}
+body{background:#FF5A1F}
+.wall{background:#1238FF!important}
+.screen{background:#1238FF}
+.phone{box-shadow:18px 18px 0 #120A06}
+.when{color:rgba(18,10,6,.7)}.foot{color:rgba(18,10,6,.75)}
+li .tm{color:rgba(18,10,6,.65)}li .nm{color:rgba(18,10,6,.55)}
+li.hit{background:#fff;padding-left:16px;padding-right:16px}
+li .rs{color:#120A06}
+.acts .ok{background:#FF5A1F}
+ol{border-top-color:#120A06}
+.src span{border-color:#120A06}
+</style><style>.when,.foot,li .tm,.key,.sub{color:#3B1405!important} li .nm{color:#4A1C08!important} li .rs{color:#120A06!important;font-weight:700} li.hit .rs{color:#1238FF!important} ol,li{border-color:rgba(18,10,6,.35)!important} .src span{border-color:#120A06!important}</style></head><body>
+<div class="phone"><div class="screen"><div class="wall"></div><div class="island"></div>
+ <div class="date">11월 30일 월요일</div><div class="time">9:00</div>
+ <div class="n" style="top:330px"><div class="a"><span>공고 레이더</span><span>지금</span></div>
+  <div class="t">참가할 수 있는 공모전이 1건 있어요</div>
+  <div class="m">국가시범도시 AI 아이디어 공모전 Track 01. 개인 참가, 12월 14일 18:00 마감</div>
+  <div class="acts"><span>캘린더에 안 넣기</span><span class="ok">캘린더에 넣기</span></div></div>
+ <div class="quiet">다른 3건은 참가 조건이 맞지 않아 알리지 않았어요</div>
+</div></div>
+<div class="log">
+ <div class="when">레이더가 대신 읽은 공고</div>
+ <h1>내 휴대폰엔 한 번만 울립니다</h1>
+ <ol>
+  <li><span class="tm">12/7 마감</span><span class="nm">2026 서울 야간경제 활성화 해커톤</span><span class="rs">팀 필수</span></li>
+  <li><span class="tm">12/10 마감</span><span class="nm">국토안전관리원 혁신 아이디어 공모전</span><span class="rs">부산 본선</span></li>
+  <li><span class="tm">1/26 마감</span><span class="nm">Twilio Voice AI Hackathon</span><span class="rs">영어 제출</span></li>
+  <li class="hit"><span class="tm">12/14 마감</span><span class="nm">국가시범도시 AI 아이디어 공모전</span><span class="rs">알림</span></li>
+ </ol>
+ <p class="foot">판단 근거는 공고 원문 문장으로 남겨 둡니다.</p>
+</div>
+</body></html>

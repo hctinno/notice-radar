@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+:root{--bg:#EDEBE6;--ink:#17191E;--sub:#666B74;--line:#D6D3CC;--blue:#0B63F6;--warm:#B4532A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{word-break:keep-all;background:var(--bg);font-family:"Pretendard","Malgun Gothic",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+section{display:none;position:relative;width:1920px;height:1080px}
+section:target{display:block}
+.phone{position:absolute;left:200px;top:60px;width:500px;height:980px;background:#0E0F12;border-radius:72px;padding:16px;box-shadow:0 30px 60px rgba(23,25,30,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:58px;overflow:hidden;background:#2B3A35}
+.wall{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 10%,#56736A 0,#2B3A35 55%,#1C2623 100%)}
+.light{background:#F6F5F2}
+.island{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:130px;height:38px;border-radius:20px;background:#000}
+.date{position:absolute;top:96px;width:100%;text-align:center;color:rgba(255,255,255,.8);font-size:24px}
+.time{position:absolute;top:122px;width:100%;text-align:center;color:#fff;font-size:120px;font-weight:700;letter-spacing:-.03em}
+.n{position:absolute;left:16px;right:16px;background:rgba(245,245,242,.95);border-radius:28px;padding:20px 22px}
+.n .a{display:flex;justify-content:space-between;font-size:18px;color:var(--sub)}
+.n .t{font-size:23px;font-weight:700;margin-top:6px;line-height:1.35}
+.n .m{font-size:20px;color:#3c4048;margin-top:4px;line-height:1.45}
+.acts{display:flex;gap:10px;margin-top:16px}
+.acts span{flex:1;text-align:center;padding:14px 0;border-radius:16px;font-size:21px;font-weight:700;background:#E4E2DD}
+.acts .ok{background:var(--blue);color:#fff}
+.acts .tap{background:#17191E;color:#fff;outline:5px solid rgba(255,255,255,.35)}
+.acts .off{opacity:.35}
+.toast{position:absolute;left:30px;right:30px;bottom:60px;background:rgba(23,25,30,.92);color:#fff;border-radius:22px;padding:20px 22px;font-size:20px;line-height:1.5}
+.app{position:absolute;inset:0;padding:90px 30px 30px}
+.app h3{font-size:34px;font-weight:700}
+.app .s{font-size:19px;color:var(--sub);margin-top:6px}
+.tg{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:18px;padding:22px 22px;margin-top:14px;font-size:22px}
+.sw{width:58px;height:34px;border-radius:17px;background:var(--blue);position:relative}
+.sw::after{content:"";position:absolute;right:3px;top:3px;width:28px;height:28px;border-radius:50%;background:#fff}
+.log{position:absolute;left:840px;top:120px;width:920px}
+.when{font-size:28px;color:var(--sub)}
+h1{font-size:74px;line-height:1.18;font-weight:700;letter-spacing:-.03em;margin-top:16px}
+ol{list-style:none;margin-top:44px;border-top:2px solid var(--ink)}
+li{display:grid;grid-template-columns:160px 1fr 200px;align-items:baseline;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:27px}
+li .tm{color:var(--sub);font-size:24px}
+li .nm{color:#8A8E95}
+li .rs{text-align:right;font-size:24px;color:var(--warm)}
+li.hit .nm{color:var(--ink);font-weight:700}
+li.hit .rs{color:var(--blue);font-weight:700}
+.foot{margin-top:26px;font-size:25px;color:var(--sub);line-height:1.55}
+.src{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.src span{font-size:26px;padding:12px 20px;border:2px solid var(--line);background:#fff}
+</style></head><body>
+
+<!-- C1 도입: 설정 화면 -->
+<section id="f1">
+ <div class="phone"><div class="screen light"><div class="island"></div>
+  <div class="app"><h3>내 참가 조건</h3><div class="s">이 조건에 맞는 공고만 알려요 (가상 사용자 A)</div>
+   <div class="tg"><span>혼자(1인)로만 참가</span><span class="sw"></span></div>
+   <div class="tg"><span>한국어로만 발표·제출</span><span class="sw"></span></div>
+   <div class="tg"><span>현장은 서울만</span><span class="sw"></span></div>
+   <div class="tg"><span>평일 근무 중</span><span class="sw"></span></div>
+  </div></div></div>
+ <div class="log"><div class="when">공모전 공고는 여러 사이트에 매일 올라옵니다</div>
+  <h1>다 읽을 시간은 없고,<br>대부분은 못 나간다</h1>
+  <div class="src"><span>콘테스트코리아</span><span>위비티</span><span>링커리어</span><span>씽유</span><span>데이콘</span><span>AIFactory</span></div>
+  <p class="foot">팀 필수, 지방 본선, 영어 제출, 나이 제한은 공고를 끝까지 읽어야 보입니다.</p></div>
+</section>
+
+<!-- C2 거절 -->
+<section id="f2">
+ <div class="phone"><div class="screen"><div class="wall"></div><div class="island"></div>
+  <div class="date">11월 30일 월요일</div><div class="time">9:01</div>
+  <div class="n" style="top:330px"><div class="a"><span>공고 레이더</span><span>지금</span></div>
+   <div class="t">참가할 수 있는 공모전이 1건 있어요</div>
+   <div class="m">국가시범도시 AI 아이디어 공모전 Track 01. 개인 참가, 12월 14일 18:00 마감</div>
+   <div class="acts"><span class="tap">캘린더에 안 넣기</span><span class="ok off">캘린더에 넣기</span></div></div>
+  <div class="toast">캘린더 일정 파일(.ics)은 승인을 거절하셔서 만들지 않았고, 다시 요청하지 않겠습니다.</div>
+ </div></div>
+ <div class="log"><div class="when">밖으로 나가는 행동은 내 승인 뒤에만</div>
+  <h1>"안 넣기"를 누르면<br>그 대회는 다시 묻지 않는다</h1>
+  <ol><li class="hit"><span class="tm">11/30</span><span class="nm">캘린더 등록 요청</span><span class="rs" style="color:var(--ink)">거절 기록</span></li>
+   <li><span class="tm">12/2</span><span class="nm">마감이 바뀌어도 캘린더 질문 없음</span><span class="rs">묻지 않음</span></li></ol>
+  <p class="foot">이 장면의 문장은 실제 실행 출력입니다.</p></div>
+</section>
+
+<!-- C3 중복 + 정정 -->
+<section id="f3">
+ <div class="phone"><div class="screen"><div class="wall"></div><div class="island"></div>
+  <div class="date">12월 2일 수요일</div><div class="time">9:00</div>
+  <div class="n" style="top:330px"><div class="a"><span>공고 레이더</span><span>지금</span></div>
+   <div class="t">[정정] 마감이 바뀌었어요</div>
+   <div class="m">공식 공고 기준 접수 마감이 12/14 18:00 → 12/18 18:00으로 바뀌었습니다. (시상 240만원 변동 없음)</div></div>
+ </div></div>
+ <div class="log"><div class="when">같은 대회가 다시 들어올 때</div>
+  <h1>옮겨 온 글엔 조용히,<br>원문이 바뀌면 알림</h1>
+  <ol><li><span class="tm">12/1</span><span class="nm">국토부 시범도시 AI 공모전(국민 아이디어 부문), 모음 사이트 글</span><span class="rs">같은 대회</span></li>
+   <li class="hit"><span class="tm">12/2</span><span class="nm">국가시범도시 공식 공고, 마감 12/14 → 12/18</span><span class="rs">정정 알림</span></li></ol>
+  <p class="foot">브리프와 일정표의 마감도 함께 고쳐 둡니다.</p></div>
+</section>
+
+<!-- C4 D-3 -->
+<section id="f4">
+ <div class="phone"><div class="screen"><div class="wall"></div><div class="island"></div>
+  <div class="date">12월 16일 수요일</div><div class="time">9:00</div>
+  <div class="n" style="top:330px"><div class="a"><span>공고 레이더</span><span>지금</span></div>
+   <div class="t">[마감 임박] 국민 AI 아이디어</div>
+   <div class="m">접수 마감이 2026-12-18(금) 18:00입니다(약 2일 남음). 아직 제출 전으로 기록되어 있습니다.</div></div>
+ </div></div>
+ <div class="log"><div class="when">예약 점검</div>
+  <h1>마감 3일 전, 한 번만</h1>
+  <ol><li class="hit"><span class="tm">12/16</span><span class="nm">국가시범도시 AI 공모전, 아직 제출 전</span><span class="rs">리마인드</span></li>
+   <li><span class="tm">12/17</span><span class="nm">이미 알림을 보냄</span><span class="rs">침묵</span></li></ol>
+  <p class="foot">제출했다고 기록되면 리마인드도 보내지 않습니다.</p></div>
+</section>
+</body></html>
