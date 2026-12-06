@@ -9,7 +9,7 @@
 |---|---|---|---|
 | 1 | 10쪽 설명서(작품명·팀명·문제·사용 전후) | `docs/설명서.pdf` (원본 `docs/설명서.html`) | 완료 · 팀명 '알리바바'·저장소 주소 기입(12/6), 고정 커밋은 제출 직전 기입 |
 | 2 | 3분 이내 영상 | `video/out/공고레이더-데모.mp4` (2:52, 1920×1080, 무음) | 완료 · 적대적 리뷰 61점 지적 반영(v3) |
-| 3 | 소스 고정 커밋·README·예제 데이터·실행 방법 | `README.md`, `data/`, `src/`, 출품 저장소 `hctinno/notice-radar` | 완료 · 비공개 → 12/18~19 점검 후 공개 전환(**사용자 승인 완료 12/6**) |
+| 3 | 소스 고정 커밋·README·예제 데이터·실행 방법 | `README.md`, `data/`, `src/`, 출품 저장소 `hctinno/notice-radar` | 완료 · **공개 전환 완료(12/6, https://github.com/hctinno/notice-radar)**. 제출 직전 최신 커밋으로 다시 subtree push |
 | 4 | 핵심 실행 기록 5건 이상(행동·침묵·보류·승인 거절) | `runs/key/README.md` 표 + `S*.json` 5건 + `demo-decisions.jsonl` 7건 | 완료 |
 | 5 | Deep Agents 단계·기존 자산/신규 범위·한계 | `README.md` "알려진 한계", 설명서 | 완료 |
 
