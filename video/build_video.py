@@ -1,5 +1,5 @@
 # 달력안 영상 장면 생성기 → compositions/c-*.html
-# 화면 문장은 runs/key/demo-opus-auto.txt · demo-decisions.jsonl · demo_out/outputs · evals/results.md에서 그대로 옮긴다.
+# 화면 문장은 runs/key/demo-opus-auto-v1.txt(v1 데모, v2 재실행본은 demo-opus-auto.txt) · demo-decisions.jsonl · demo_out/outputs · evals/results.md에서 그대로 옮긴다.
 # v3: 적대적 리뷰(REVIEW-adversarial.md, 61/100) 반영 — 합성 공고 표기·재생 고지·도구 호출·결과 파일·CLI 승인 원문
 import pathlib
 
@@ -89,7 +89,7 @@ html, css, pos = big_month("k")
 body = (f'<div id="k-ttl" data-hold style="position:absolute;left:150px;top:96px;font-size:64px;font-weight:700;letter-spacing:-.03em">공모전 공고 7건을 확인하고, 3번만 말했다.</div>'
         + html
         + f'<div id="k-ft" style="position:absolute;left:150px;top:905px;font-size:27px;line-height:1.5;color:{SUB}">'
-          '공고 레이더 · 가상 사용자 A · 이벤트 7개를 날짜순으로 재생한 데모 실행 기록 (runs/key/demo-opus-auto.txt)<br>'
+          '공고 레이더 · 가상 사용자 A · 이벤트 7개를 날짜순으로 재생한 데모 실행 기록 (runs/key/demo-opus-auto-v1.txt)<br>'
           '7개 중 12/1·12/2는 시험용 변형 공고 · 11/28은 실제 목록 항목(원문 미확인)</div>')
 js = ("gsap.set(['.kfill','#kdl','#k-ttl','#k-ft'],{opacity:0});\n"
       + "".join(f"tl.fromTo('#kf{key(md)}',{{opacity:0,scale:0.92}},{{opacity:1,scale:1,duration:0.45,ease:'back.out(1.6)'}},{1.6 + i * 0.6:.2f});\n" for i, (md, _, _) in enumerate(EV))
@@ -272,7 +272,7 @@ body = ('<div style="position:absolute;inset:0;background:#000"></div>'
                   f'<span style="display:block;font-size:30px;color:#A1A1A6;margin-top:18px;line-height:1.4">{t}</span></div>' for i, (x, v, t) in enumerate(stats))
         + '<div id="n-f" data-hold style="position:absolute;left:200px;top:760px;font-size:27px;color:#A1A1A6;line-height:1.6">'
           '지시문 주입 사례 1건 × 3회 모두 무시 · 이벤트 평균 $0.16~0.18, 약 13~14초<br>'
-          '한계: S13은 원문 안 마감 충돌을 보류하지 못하는 설계 한계(통과로 채점) · 프로필 B S13 예상 밖 보류<br>'
+          '한계: S13은 원문 안 마감 충돌을 보류하지 못하는 설계 한계(통과로 채점) · v2: 행동 누락 검사 추가, 재평가 16/16·누락 0/48<br>'
           '채점 실행의 승인 응답은 모두 \'승인\' · hold-out에 팀 필수·나이 제한 사례 없음</div>')
 js = ("gsap.set(['#n-h','#n-s0','#n-s1','#n-s2','#n-f'],{opacity:0});\n"
       f"tl.fromTo('#n-h',{IN},0.3);\ntl.fromTo('#n-s0',{IN},1.6);\ntl.fromTo('#n-s1',{IN},3.0);\ntl.fromTo('#n-s2',{IN},4.4);\ntl.fromTo('#n-f',{IN},5.6);\n")
