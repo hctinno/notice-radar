@@ -51,3 +51,14 @@
 
 - S13(B) 실패: 시험 사본 `S13-aif9326.md` 22행에 옛 마감 12/21이 남음 + 에이전트가 next_actions를 건너뛰고 자체 보류. 동결 후라 고치지 않음 → `evals/results.md` 3절
 - 문서: `README.md`, `docs/설명서.html` → `docs/설명서.pdf`(Edge headless, A4 10쪽). 팀명·저장소 주소 칸은 제출 전 채움
+
+## 2026-12-07 — v2(`radar-freeze-2`): 최종 리뷰 지적 제품 결함 수정
+- 변경 8건: 보류 목록 `check_needed.md`, 브리프 원문 링크·근거 문장, CLI(`radar run/tick/mark/status`, 평문 공고), 마감 지난 공고 침묵, 제출·취소 표시(.ics 삭제), 행동 누락 검사 `check_completion`, 차단 기록 도구 이름, `profile.yaml` 분리 → `evals/v2-rules.md`
+- 사전 등록 라벨 해시 그대로(`e85ba8c6…`), 단위 시험 11건 통과
+| 실행 | 결과 | 기록 |
+|---|---|---|
+| 시나리오 A × 3 | pass^3 16/16, incomplete 0/48, $0.168/이벤트 | `runs/eval-claude-opus-5-5-A-20261207-1521/` |
+| 프로필 B × 1 | 13/16 = 예상 차이 3건만(S13 통과) | `runs/eval-claude-opus-5-5-B-20261207-1525/` |
+| 데모 `--auto` | 7/7, 보류 건 check_needed.md 기록 | `runs/key/demo-opus-auto.txt` |
+- 고치지 않음: 정정 공고 속 옛 마감 문장을 보류로 보내는 규칙(사전 등록 판정 순서 변경 필요)
+

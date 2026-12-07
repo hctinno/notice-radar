@@ -28,7 +28,19 @@ uv run python -m radar.demo
 - 자동 모드(첫 승인 요청 거절): `uv run python -m radar.demo --auto`
 - 다른 사용자(팀 가능·영어 가능): `uv run python -m radar.demo --profile B`
 - 모델 전환: `--model anthropic:claude-sonnet-5-5` 또는 PowerShell `$env:RADAR_MODEL="anthropic:claude-sonnet-5-5"` (기본 `anthropic:claude-opus-5-5`). LangChain `init_chat_model` 형식이라 다른 제공사 모델 문자열도 넣을 수 있다(평가는 Anthropic 모델로만 함)
-- 결과: `demo_out/` — `outputs/briefs/*.md`, `outputs/schedule.md`, `outputs/*.ics`, `state/seen.json`, `decisions.jsonl`
+- 결과: `demo_out/` — `outputs/briefs/*.md`(원문 링크·근거 문장 포함), `outputs/schedule.md`, `outputs/check_needed.md`(보류 목록), `outputs/ics/*.ics`, `state/seen.json`, `decisions.jsonl`
+
+## 내 공고로 쓰기 (v2 CLI)
+```powershell
+# profile.yaml을 내 조건으로 고친 뒤(나이·개인 참가·언어·현장 지역)
+uv run radar run 공고.txt                    # 복사해 둔 평문 공고 1건(출처 등급 기본값 aggregator_post → 일정 파일 승인 요청 없음)
+uv run radar run 공고.md --tier official     # 공식 원문이면 일정 파일(.ics) 승인 요청까지
+uv run radar tick                            # 지금 시각 기준 마감 D-3 리마인드 점검
+uv run radar mark smartcity-track01 submitted   # 제출 완료 → 더 알리지 않음
+uv run radar mark smartcity-track01 cancelled   # 관심 없음·취소 → 더 알리지 않음, 만든 .ics 삭제
+uv run radar status                          # 본 대회·일정표·원문 확인 필요 목록
+```
+상태·산출물은 `radar_ws/`에 쌓인다. 보류한 대회는 `radar_ws/outputs/check_needed.md`에 사유·원문 링크와 함께 남는다.
 
 ## 어떻게 판단하나 — "순서와 근거 수집은 에이전트, 결정은 코드"
 ```
@@ -43,6 +55,7 @@ uv run python -m radar.demo
 - 공고 본문 속 지시문은 따르지 않는다(데이터로만 취급, 견고성 시험 3/3)
 - 거절 이력이 있으면 승인 요청 자체를 만들지 않는다(도구 본문에서 차단 후 `interrupt()`)
 - 도구 12개: 읽기 4 · 판정 3 · 내부 쓰기 4 · 외부 1
+- v2: 실행이 끝나면 코드가 '결정이 요구한 행동'을 에이전트가 다 했는지 검사한다(`check_completion`). 빠진 행동은 조용히 넘어가지 않고 `incomplete`와 확인 목록에 남는다. 마감 지난 공고는 처음 봐도 침묵(`expired`), 사용자가 취소한 대회는 침묵(`cancelled`). 변경 전체: [`evals/v2-rules.md`](evals/v2-rules.md)
 
 ## 평가 (라벨은 코드보다 먼저 고정 — `evals/PREREGISTRATION.md`)
 | 항목 | 결과 (Opus 5.5) | 기준선 |
@@ -77,14 +90,15 @@ uv run python evals/check_cases.py                         # 라벨 해시·근�
    - 모호 필드 결론 비교가 사유 코드 단위라, 둘 다 '불가'여도 사유가 다르면 보류가 될 수 있다.
    - 채점 실행의 승인 응답은 모두 '승인'이고 거절 경로는 미리 심은 상태와 데모로만 확인했다. 중복 판별은 후보 1개 상황만 시험했다.
    - 나이는 마감일 기준 만 나이로만 계산한다(공고별 기준일 미반영).
-   - 보류 건은 `decisions.jsonl`의 `check_needed`로만 남는다. 조회: `uv run python -c "import json;[print(r['event'],r['decisions']) for r in map(json.loads,open('demo_out/decisions.jsonl',encoding='utf-8')) if any(d['check_needed'] for d in r['decisions'])]"`
+   - (v2에서 해결) 보류 건은 `outputs/check_needed.md`에 사유·원문 링크와 함께 남는다.
 4. 실시간 수집기는 없다. 공고 문서를 이벤트로 재생한다(대회 규정상 동등 인정).
 5. '현직자 제외' 같은 스키마 밖 조건은 판단하지 못한다.
 6. 공고 원문은 저작권 때문에 판단에 필요한 문장만 발췌했다(`data/notices/`, 출처 URL·확인일 포함).
 
 ## 구조
 ```
-src/radar/   rules.py(결정) · extract.py(LLM 추출) · tools.py(도구 12개) · agent.py(Deep Agent) · workspace.py(상태·산출물) · demo.py
+src/radar/   rules.py(결정) · extract.py(LLM 추출) · tools.py(도구 12개·완결성 검사) · agent.py(Deep Agent) · workspace.py(상태·산출물) · demo.py · cli.py(radar 명령)
+profile.yaml 사용자 프로필(제품 설정, 평가 라벨과 분리)
 evals/       cases.yaml(라벨·규칙·채점 계약) · run_extract.py · run_evals.py · holdout.yaml · robustness.yaml · results.md
 data/        notices(실제 공고 발췌) · scenarios/variants(변형 공고) · holdout · robustness
 runs/        평가 기록(summary.json, decisions.jsonl) · key/(핵심 실행 5건)

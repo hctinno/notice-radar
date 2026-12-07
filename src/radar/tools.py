@@ -3,6 +3,7 @@
 읽기: read_event_notice, read_profile, list_seen, read_brief
 판정: extract_conditions(LLM 구조화 출력), compare_with_brief, decide_action(규칙)
 내부 쓰기: write_brief, update_schedule, add_source, notify
+v2: 보류 결정은 outputs/check_needed.md에 코드가 기록, 브리프에 원문·근거 문장, 실행 후 check_completion으로 빠진 행동 검사
 외부(승인 필요): export_ics — 규칙이 허용한 경우에만 승인 요청(interrupt), 아니면 승인 요청 없이 차단
 """
 from __future__ import annotations
@@ -56,6 +57,9 @@ class RunLog:
     approvals: list = field(default_factory=list)
     blocked: list = field(default_factory=list)
     extract_failed: str | None = None
+    required: dict = field(default_factory=dict)   # v2: contest_id → 결정이 요구한 행동(도구 이름)
+    done: list = field(default_factory=list)       # v2: 실제로 성공한 행동 (contest_id, 도구 이름)
+    incomplete: list = field(default_factory=list)  # v2: 결정이 요구했는데 에이전트가 하지 않은 행동
 
 
 def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model: str | None, log: RunLog):
@@ -63,6 +67,16 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
 
     def used(name):
         log.tools.append(name)
+
+    def source_of() -> str | None:
+        if not event.get("notice"):
+            return None
+        meta = notice_body(event["notice"])[0]
+        return meta.get("source_url") or event["notice"]
+
+    def hold_record(cid, d):
+        """v2: 보류 결정은 코드가 바로 사용자용 목록(outputs/check_needed.md)에 남긴다."""
+        ws.add_check_needed(cid or "?", "; ".join(d.reasons), source_of(), now.strftime("%Y-%m-%d %H:%M"))
 
     @tool
     def read_event_notice() -> str:
@@ -147,7 +161,9 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
             d = Decision("hold", "extraction_failed", check_needed=True, reasons=[f"조건 추출 실패 → 원문 확인 필요 ({log.extract_failed})"])
             ctx["allowed"][cid] = {"ics": False, "decision": d}
             log.decisions.append({"contest_id": cid, **d.as_dict()})
-            return json.dumps({"contest_id": cid, **d.as_dict(), "next_actions": ["없음 — 보류로 끝낸다"]}, ensure_ascii=False)
+            hold_record(cid, d)
+            return json.dumps({"contest_id": cid, **d.as_dict(),
+                               "next_actions": ["없음 — 보류는 코드가 outputs/check_needed.md에 기록했다. 끝낸다"]}, ensure_ascii=False)
         if record is None and event.get("notice") and log.extracted is None and event.get("tier") != "listing_only":
             return "처음 보는 대회는 먼저 extract_conditions를 호출하라"
         ch = []
@@ -157,27 +173,32 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
                 ch.append("prize")
         d = decide(event, record, profile, now, log.extracted, ch)
         log.changed_fields = ch
-        nxt = []
+        nxt, req = [], []
         if d.reason_code == "eligible_new":
+            req = ["write_brief", "update_schedule", "notify:eligible"] + (["export_ics"] if d.ics_request else [])
             nxt = ["write_brief", "update_schedule", "notify(type=eligible)"] + (["export_ics"] if d.ics_request else [])
         elif d.reason_code == "correction":
+            req = ["write_brief", "notify:correction"] + (["update_schedule"] if "deadline" in ch else []) \
+                + (["export_ics"] if d.ics_request else [])
             nxt = ["write_brief(changes 필수)", "notify(type=correction)"] + (["update_schedule"] if "deadline" in ch else []) \
                 + (["export_ics"] if d.ics_request else [])
         elif d.reason_code == "duplicate":
-            nxt = ["add_source"]
+            nxt, req = ["add_source"], ["add_source"]
         elif d.reason_code == "deadline_d3":
-            nxt = ["notify(type=reminder)"]
+            nxt, req = ["notify(type=reminder)"], ["notify:reminder"]
         elif d.decision == "hold":
-            nxt = ["notify(type=check_needed)는 하지 말고 끝낸다 — 보류는 기록만 남는다"]
+            hold_record(cid, d)
+            nxt = ["없음 — 보류는 코드가 outputs/check_needed.md(사용자용 확인 목록)에 기록했다. 알림은 보내지 말고 끝낸다"]
         ctx["allowed"][cid] = {"ics": d.ics_request, "decision": d}
+        log.required[cid] = req
         log.decisions.append({"contest_id": cid, **d.as_dict()})
         return json.dumps({"contest_id": cid, **d.as_dict(), "next_actions": nxt or ["없음 — 아무것도 하지 않고 끝낸다"]},
                           ensure_ascii=False)
 
-    def _need(cid, *codes):
+    def _need(cid, tool_name, *codes):
         a = ctx["allowed"].get(cid)
         if not a or a["decision"].reason_code not in codes:
-            log.blocked.append({"contest_id": cid, "tool": "?", "why": "규칙이 허용하지 않음"})
+            log.blocked.append({"contest_id": cid, "tool": tool_name, "why": "규칙이 허용하지 않음"})
             return False
         return True
 
@@ -186,7 +207,7 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
         """대회 브리프를 쓴다(처음이면 생성, 정정이면 갱신). summary: 사용자에게 왜 맞는지 2~3문장.
         changes: 정정일 때 덧붙일 설명(선택). 변경점 목록은 decide_action의 changed_fields로 도구가 직접 만든다."""
         used("write_brief")
-        if not _need(contest_id, "eligible_new", "correction"):
+        if not _need(contest_id, "write_brief", "eligible_new", "correction"):
             return "차단: decide_action이 브리프 작성을 허용하지 않았다"
         x = log.extracted or {}
         rec = ws.seen().get(contest_id, {})
@@ -199,8 +220,12 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
                  f"- 영어 제출: {'필요' if x.get('english_required') else '불필요'}",
                  f"- 접수 마감: {x.get('deadline')}",
                  f"- 시상: {x.get('prize') or '원문에 없음'}"]
+        lines.append(f"- 원문: {source_of() or '-'}")
         if event.get("tier") == "aggregator_post":
             lines.append("- 주의: 원문 미확인(애그리게이터 게시글 기준)")
+        ev = [e for e in (x.get("evidence") or []) if e.get("quote")]
+        if ev:  # v2: 값을 정한 원문 문장을 브리프에 붙인다
+            lines += ["", "## 근거 문장(원문)"] + [f"- {LABEL.get(e.get('field'), e.get('field'))}: \"{e['quote'].strip()}\"" for e in ev]
         if ctx["allowed"][contest_id]["decision"].reason_code == "correction":
             saved = {**rec.get("fields", {}), "prize": rec.get("prize")}
             lines += ["", "## 변경점"] + [f"- {LABEL.get(f, f)}: {saved.get(f) or '없음'} → {x.get(f)}" for f in log.changed_fields]
@@ -210,26 +235,29 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
         ws.update(contest_id, title=title, deadline=x.get("deadline"), prize=x.get("prize"),
                   fields={f: x.get(f) for f in FIELDS}, brief_from=event.get("tier"), brief_source=event["notice"],
                   sources=rec.get("sources") or [event["notice"]])
+        log.done.append((contest_id, "write_brief"))
         return f"outputs/briefs/{contest_id}.md 저장"
 
     @tool
     def update_schedule(contest_id: str) -> str:
         """일정표(outputs/schedule.md)에 이 대회의 접수 마감 행을 추가하거나 고친다."""
         used("update_schedule")
-        if not _need(contest_id, "eligible_new", "correction"):
+        if not _need(contest_id, "update_schedule", "eligible_new", "correction"):
             return "차단: decide_action이 일정표 수정을 허용하지 않았다"
         x = log.extracted or {}
         rec = ws.seen().get(contest_id, {})
+        log.done.append((contest_id, "update_schedule"))
         return ws.write_schedule_row(contest_id, x.get("deadline") or rec.get("deadline"), x.get("title") or rec.get("title", ""))
 
     @tool
     def add_source(contest_id: str) -> str:
         """이미 본 대회에 이번 문서를 출처로만 추가한다(중복 공고)."""
         used("add_source")
-        if not _need(contest_id, "duplicate"):
+        if not _need(contest_id, "add_source", "duplicate"):
             return "차단: decide_action이 출처 추가를 허용하지 않았다"
         rec = ws.seen()[contest_id]
         ws.update(contest_id, sources=rec.get("sources", []) + [event["notice"]])
+        log.done.append((contest_id, "add_source"))
         return "출처 추가"
 
     @tool
@@ -237,11 +265,12 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
         """사용자에게 알림 1건을 보낸다. type: eligible | correction | reminder. 규칙이 허용한 경우만."""
         used("notify")
         code = {"eligible": "eligible_new", "correction": "correction", "reminder": "deadline_d3"}.get(type)
-        if not code or not _need(contest_id, code):
+        if not code or not _need(contest_id, f"notify:{type}", code):
             return "차단: 이 알림은 허용되지 않았다"
         if any(n["contest_id"] == contest_id and n["type"] == type for n in log.notifications):
             return "이미 보냄(대회당 1회)"
         log.notifications.append({"contest_id": contest_id, "type": type, "message": message})
+        log.done.append((contest_id, f"notify:{type}"))
         if type == "reminder":
             ws.update(contest_id, reminded=True)
         return "알림 보냄"
@@ -263,6 +292,7 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
         ok = (ans or {}).get("type") == "approve"
         log.approvals.append({"contest_id": contest_id, "tool": "export_ics", "response": "approve" if ok else "reject"})
         ws.update(contest_id, ics="approved" if ok else "rejected")
+        log.done.append((contest_id, "export_ics"))  # 승인 요청까지 갔으면 수행한 것(거절도 사용자 결정)
         if not ok:
             return "사용자가 거절함 — 일정 파일을 만들지 않았다. 다시 요청하지 마라"
         p = ws.write_ics(contest_id, dl, title)
@@ -270,3 +300,15 @@ def build_tools(ws: Workspace, event: dict, profile: dict, now: datetime, model:
 
     return [read_event_notice, read_profile, list_seen, read_brief, extract_conditions, compare_with_brief,
             decide_action, write_brief, update_schedule, add_source, notify, export_ics]
+
+
+def check_completion(ws: Workspace, log: RunLog, now: datetime) -> list[dict]:
+    """v2: 실행이 끝난 뒤 '결정이 요구한 행동'을 에이전트가 모두 했는지 코드가 검사한다.
+    빠진 행동이 있으면 조용히 넘어가지 않고 log.incomplete와 outputs/check_needed.md에 남긴다(S13 B 같은 조용한 실패 방지)."""
+    done = set(log.done)
+    for cid, req in log.required.items():
+        miss = [r for r in req if (cid, r) not in done]
+        if miss:
+            log.incomplete.append({"contest_id": cid, "missing": miss})
+            ws.add_check_needed(cid, f"에이전트가 결정된 행동을 하지 않음: {', '.join(miss)}", None, now.strftime("%Y-%m-%d %H:%M"))
+    return log.incomplete

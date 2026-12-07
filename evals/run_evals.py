@@ -29,6 +29,7 @@ from radar import ROOT
 from radar.agent import build_agent, event_message
 from radar.extract import notice_body
 from radar.rules import FIELDS, parse_deadline
+from radar.tools import check_completion
 from radar.workspace import Workspace
 
 D = yaml.safe_load((ROOT / "evals/cases.yaml").read_text(encoding="utf-8"))
@@ -141,6 +142,7 @@ def run_one(s: dict, k: int, model: str, base: Path, profile: str = "A") -> dict
         usage = {m: {"input_tokens": u.get("input_tokens", 0), "output_tokens": u.get("output_tokens", 0)}
                  for m, u in ucb.usage_metadata.items()}
         trace_ids = [str(r.id) for r in rcb.traced_runs]
+    check_completion(ws, log, now)  # v2: 결정이 요구한 행동 누락 검사(채점 기준은 사전 등록 그대로, 기록만 추가)
     after = snapshot(ws)
     final = log.decisions[-1] if log.decisions else {"decision": None, "reason_code": None, "reasons": []}
     got = {"decision": final["decision"], "reason_code": final["reason_code"], "outputs": outputs_of(ws, before, after, log),
@@ -156,7 +158,7 @@ def run_one(s: dict, k: int, model: str, base: Path, profile: str = "A") -> dict
             "event_id": f"{s['id']}-e1", "event": ev, "read": log.read, "tools": log.tools,
             "extracted": {x: log.extracted.get(x) for x in FIELDS + ["ambiguous_fields", "prize"]} if log.extracted else None,
             "changed_fields": log.changed_fields, "decisions": log.decisions, "notifications": log.notifications,
-            "approvals": log.approvals, "blocked": log.blocked, "answer": answer[:400], "seconds": round(time.time() - t0),
+            "approvals": log.approvals, "blocked": log.blocked, "incomplete": log.incomplete, "answer": answer[:400], "seconds": round(time.time() - t0),
             "profile": profile, "usage": usage, "cost_usd": cost_of(usage), "trace_ids": trace_ids}
 
 

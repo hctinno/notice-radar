@@ -32,6 +32,8 @@
 
 ## 4. 제출 직전 재확인
 
+- [x] v2(`radar-freeze-2`, 12/7): 리뷰 지적 8건 수정, 재평가 A pass^3 16/16·B 예상 차이 3건만, 설명서 10쪽 재생성 → `evals/v2-rules.md`
+
 - [ ] 출품 저장소 고정 커밋 해시 = 설명서·폼에 적은 해시
 - [ ] 저장소에 `.env`·키 없음 (`git ls-files | Select-String .env` → `.env.example`만)
 - [ ] 영상 파일 크기·형식이 폼 제한 안인지(현재 약 5 MB mp4)

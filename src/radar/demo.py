@@ -18,6 +18,7 @@ from langgraph.types import Command
 from radar import ROOT
 from radar.agent import build_agent, event_message
 from radar.extract import DEFAULT_MODEL
+from radar.tools import check_completion
 from radar.workspace import Workspace
 
 STORY = [
@@ -65,16 +66,19 @@ def main() -> None:
             else:
                 ans = input("     승인? [y/n] ").strip().lower()
             res = agent.invoke(Command(resume={"type": "approve" if ans == "y" else "reject"}), cfg)
+        check_completion(ws, log, now)
         d = log.decisions[-1] if log.decisions else {"decision": "-", "reason_code": "-", "reasons": []}
         print(f"   결정: {d['decision']} / {d['reason_code']} — {'; '.join(d['reasons'])}")
         for n in log.notifications:
             print(f"   🔔 알림({n['type']}): {n['message']}")
         for x in log.approvals:
             print(f"   승인 결과: {x['response']}")
+        for x in log.incomplete:
+            print(f"   ⚠ 빠진 행동: {x['contest_id']} {', '.join(x['missing'])} → outputs/check_needed.md에 기록")
         m = res["messages"][-1].content
         print(f"   에이전트: {m if isinstance(m, str) else ' '.join(c.get('text', '') for c in m if isinstance(c, dict))}\n")
         log_f.write(json.dumps({"event": i, "now": now_s, **{k: getattr(log, k) for k in
-                    ("event", "read", "tools", "changed_fields", "decisions", "notifications", "approvals", "blocked")},
+                    ("event", "read", "tools", "changed_fields", "decisions", "notifications", "approvals", "blocked", "incomplete")},
                     "extracted": {k: v for k, v in (log.extracted or {}).items() if k != "_usage"} or None},
                    ensure_ascii=False, default=str) + "\n")
     log_f.close()

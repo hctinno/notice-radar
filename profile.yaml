@@ -1,0 +1,7 @@
+# 공고 레이더 사용자 프로필 — 자기 조건으로 고쳐 쓰는 제품 설정(평가 라벨 evals/cases.yaml과 분리, v2)
+description: 평일 근무 직장인, 1인 참가자
+birth_date: 1988-03-01      # 나이 조건 판정용(마감일 기준 만 나이)
+residence: KR
+individual_only: true       # true면 팀 필수 대회는 알리지 않음
+languages: [ko]             # en을 넣으면 영어 제출 대회도 대상
+offline_ok_regions: [서울]   # 현장 단계가 이 지역 밖이면 알리지 않음. '전국'이면 제한 없음(온라인은 항상 가능)

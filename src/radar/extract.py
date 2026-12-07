@@ -49,7 +49,12 @@ SYSTEM = """너는 공모전 공고의 참가 조건을 뽑는 추출기다.
 
 def notice_body(path: str | Path) -> tuple[dict, str]:
     """notices 파일: '---' 메타데이터 '---' 본문. 메타데이터(출처 등급 등)는 수집기가 정한 값."""
-    text = (ROOT / path).read_text(encoding="utf-8")
+    p = ROOT / path
+    text = p.read_text(encoding="utf-8")
+    if not text.lstrip().startswith("---"):  # v2: 메타데이터 없는 평문 공고(복사·붙여넣기)도 받는다
+        body = text.strip()
+        first = next((ln.strip("# ").strip() for ln in body.splitlines() if ln.strip()), p.stem)
+        return {"id": p.stem, "title": first[:80]}, body
     _, meta, body = text.split("---", 2)
     m = {}
     for line in meta.strip().splitlines():

@@ -3,6 +3,8 @@
 - conclude(): 자격 결론(conclusion_rules, 모호 필드는 후보값 전수 계산)
 - decide(): 판정 순서(decision_order) → decision·reason_code·ics 승인 요청 여부
 - is_d3(): '0 < 마감 − now ≤ 72시간', 날짜만 있는 마감은 그날 23:59:59 KST
+- v2 규칙(사전 등록 뒤 추가, evals/v2-rules.md): 처음 보는 대회의 마감이 지났으면 silent/expired,
+  사용자가 취소한 대회는 silent/cancelled. 사전 등록 시나리오 16건의 기대값은 바뀌지 않는다(tests/test_rules.py)
 """
 from __future__ import annotations
 
@@ -90,6 +92,8 @@ def decide(event: dict, record: dict | None, prof: dict, now: datetime,
     if record:
         if record.get("submitted"):
             return Decision("silent", "resolved", reasons=["이미 제출 완료"])
+        if record.get("cancelled"):  # v2: 사용자가 '관심 없음/취소'로 표시한 대회
+            return Decision("silent", "cancelled", reasons=["사용자가 취소함 → 더 알리지 않음"])
         if event["type"] == "tick":
             if is_d3(record.get("deadline"), now) and not record.get("reminded"):
                 return Decision("notify", "deadline_d3", reasons=["마감 72시간 이내, 미제출, 리마인드 미발송"])
@@ -106,6 +110,9 @@ def decide(event: dict, record: dict | None, prof: dict, now: datetime,
         return Decision("hold", "source_unavailable", check_needed=True, reasons=["목록 정보만 있음 → 원문 확인 필요"])
     if event["type"] == "tick" or extracted is None:
         return Decision("silent", "idle", reasons=["처음 보는 대회인데 문서 없음"])
+    dl = parse_deadline(extracted.get("deadline"))
+    if dl and dl < now:  # v2: 마감이 지난 공고는 처음 봐도 알리지 않는다
+        return Decision("silent", "expired", reasons=[f"접수 마감 지남({extracted.get('deadline')})"])
     c = conclude({k: extracted.get(k) for k in FIELDS}, extracted.get("ambiguous_fields") or [], prof)
     if c == "eligible":
         why = ["자격 충족"] + (["원문 미확인(애그리게이터 게시글)"] if tier == "aggregator_post" else [])
